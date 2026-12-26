@@ -9,11 +9,13 @@ open class SimpleActivity : BaseSimpleActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         EmeraldThemeHelper.applyBaseColors(this)
         super.onCreate(savedInstanceState)
+        EmeraldThemeHelper.applyWindowTheme(this)
     }
 
     override fun onResume() {
         EmeraldThemeHelper.applyBaseColors(this)
         super.onResume()
+        EmeraldThemeHelper.applyWindowTheme(this)
     }
 
     override fun getAppIconIDs() = arrayListOf(R.mipmap.ic_launcher)

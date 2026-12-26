@@ -90,7 +90,6 @@ class MainActivity : SimpleActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
-        appLaunched(BuildConfig.APPLICATION_ID)
         setupOptionsMenu()
         refreshMenuItems()
 
@@ -100,16 +99,17 @@ class MainActivity : SimpleActivity() {
         clearAllMessagesIfNeeded {
             loadMessages()
         }
-
-        if (checkAppSideloading()) {
-            return
-        }
     }
 
     override fun onResume() {
         super.onResume()
         updateMenuColors()
         refreshMenuItems()
+        binding.conversationsFab.backgroundTintList =
+            android.content.res.ColorStateList.valueOf(org.fossify.messages.helpers.EmeraldThemeHelper.EMERALD)
+        binding.conversationsFab.imageTintList =
+            android.content.res.ColorStateList.valueOf(android.graphics.Color.parseColor("#042016"))
+        binding.noConversationsPlaceholder2.setTextColor(org.fossify.messages.helpers.EmeraldThemeHelper.EMERALD_BRIGHT)
 
         getOrCreateConversationsAdapter().apply {
             if (storedTextColor != getProperTextColor()) {
@@ -274,7 +274,6 @@ class MainActivity : SimpleActivity() {
     }
 
     private fun initMessenger() {
-        checkWhatsNewDialog()
         storeStateVariables()
         getCachedConversations()
         binding.noConversationsPlaceholder2.setOnClickListener {
@@ -627,59 +626,15 @@ class MainActivity : SimpleActivity() {
     }
 
     private fun launchAbout() {
-        val licenses = LICENSE_EVENT_BUS or LICENSE_SMS_MMS or LICENSE_INDICATOR_FAST_SCROLL
-
-        val faqItems = arrayListOf(
-            FAQItem(
-                title = R.string.faq_2_title,
-                text = R.string.faq_2_text
-            ),
-            FAQItem(
-                title = R.string.faq_3_title,
-                text = R.string.faq_3_text
-            ),
-            FAQItem(
-                title = R.string.faq_4_title,
-                text = R.string.faq_4_text
-            ),
-            FAQItem(
-                title = org.fossify.commons.R.string.faq_9_title_commons,
-                text = org.fossify.commons.R.string.faq_9_text_commons
-            )
-        )
-
-        if (resources.getBoolean(org.fossify.commons.R.bool.is_google_play_build)) {
-            faqItems.add(
-                FAQItem(
-                    title = org.fossify.commons.R.string.faq_2_title_commons,
-                    text = org.fossify.commons.R.string.faq_2_text_commons
-                )
-            )
-            faqItems.add(
-                FAQItem(
-                    title = org.fossify.commons.R.string.faq_6_title_commons,
-                    text = org.fossify.commons.R.string.faq_6_text_commons
-                )
-            )
-        }
-
-        startAboutActivity(
-            appNameId = R.string.app_name,
-            licenseMask = licenses,
-            versionName = BuildConfig.VERSION_NAME,
-            faqItems = faqItems,
-            showFAQBeforeMail = true
-        )
+        android.app.AlertDialog.Builder(this)
+            .setTitle(R.string.app_launcher_name)
+            .setMessage("Сообщения v${BuildConfig.VERSION_NAME}\nОфлайн SMS (${BuildConfig.APPLICATION_ID})")
+            .setPositiveButton(android.R.string.ok, null)
+            .show()
     }
 
     @Subscribe(threadMode = ThreadMode.MAIN)
     fun refreshConversations(@Suppress("unused") event: Events.RefreshConversations) {
         initMessenger()
-    }
-
-    private fun checkWhatsNewDialog() {
-        arrayListOf<Release>().apply {
-            checkWhatsNew(this, BuildConfig.VERSION_CODE)
-        }
     }
 }

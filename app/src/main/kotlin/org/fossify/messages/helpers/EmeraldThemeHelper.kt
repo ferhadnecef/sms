@@ -38,6 +38,11 @@ object EmeraldThemeHelper {
         val cfg = context.config
         val dark = isDarkEffective(context)
         val mode = cfg.appThemeMode
+        cfg.prefs.edit()
+            .putBoolean("is_using_system_theme", false)
+            .putBoolean("is_using_auto_theme", false)
+            .putBoolean("is_using_shared_theme", false)
+            .apply()
         cfg.primaryColor = EMERALD
         cfg.accentColor = EMERALD
         cfg.backgroundColor = when (mode) {
@@ -109,6 +114,29 @@ object EmeraldThemeHelper {
             cornerRadius = 18f * d
             setColor(fill)
             setStroke((d * if (mode == THEME_LIQUID_GLASS) 1.2f else 1f).toInt().coerceAtLeast(1), stroke)
+        }
+    }
+
+    fun windowBg(context: Context): Int {
+        val mode = context.config.appThemeMode
+        val dark = isDarkEffective(context)
+        return when (mode) {
+            THEME_AMOLED -> Color.BLACK
+            THEME_LIQUID_GLASS -> 0xFF050A08.toInt()
+            THEME_FROSTED_GLASS -> 0xFF070D0B.toInt()
+            else -> if (dark) 0xFF0D1210.toInt() else 0xFFFBFAF7.toInt()
+        }
+    }
+
+    fun applyWindowTheme(activity: android.app.Activity) {
+        val bg = windowBg(activity)
+        val dark = isDarkEffective(activity)
+        activity.window.decorView.setBackgroundColor(bg)
+        activity.window.statusBarColor = bg
+        activity.window.navigationBarColor = bg
+        androidx.core.view.WindowCompat.getInsetsController(activity.window, activity.window.decorView).apply {
+            isAppearanceLightStatusBars = !dark
+            isAppearanceLightNavigationBars = !dark
         }
     }
 
