@@ -127,12 +127,36 @@ object EmeraldThemeHelper {
     fun applyWindowTheme(activity: android.app.Activity) {
         val bg = windowBg(activity)
         val dark = isDarkEffective(activity)
+        val fg = if (dark) 0xFFECFDF5.toInt() else 0xFF1D1D1B.toInt()
         activity.window.decorView.setBackgroundColor(bg)
         activity.window.statusBarColor = bg
         activity.window.navigationBarColor = bg
         androidx.core.view.WindowCompat.getInsetsController(activity.window, activity.window.decorView).apply {
             isAppearanceLightStatusBars = !dark
             isAppearanceLightNavigationBars = !dark
+        }
+        activity.window.decorView.post { flattenAppBars(activity.window.decorView, bg, fg) }
+    }
+
+    fun flattenAppBars(root: android.view.View, bg: Int, fg: Int) {
+        if (root is com.google.android.material.appbar.AppBarLayout) {
+            root.setBackgroundColor(bg)
+            root.elevation = 0f
+            root.stateListAnimator = null
+            root.addOnLayoutChangeListener { v, _, _, _, _, _, _, _, _ ->
+                v.setBackgroundColor(bg)
+            }
+        } else if (root is androidx.appcompat.widget.Toolbar) {
+            root.setBackgroundColor(bg)
+            root.setTitleTextColor(fg)
+            root.setSubtitleTextColor(androidx.core.graphics.ColorUtils.setAlphaComponent(fg, 0xB0))
+            root.navigationIcon?.setTint(fg)
+            root.overflowIcon?.setTint(fg)
+        }
+        if (root is android.view.ViewGroup) {
+            for (i in 0 until root.childCount) {
+                flattenAppBars(root.getChildAt(i), bg, fg)
+            }
         }
     }
 

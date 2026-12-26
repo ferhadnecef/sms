@@ -250,7 +250,7 @@ class ThreadActivity : SimpleActivity() {
             )
         )
         setupMessagingEdgeToEdge()
-        setupMaterialScrollListener(null, binding.threadAppbar)
+        // uniform flat appbar without green scroll tint
 
         val extras = intent.extras
         if (extras == null) {
