@@ -1,0 +1,33 @@
+name: Messages Release
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - name: Build signed release APK
+        run: bash ./gradlew :app:assembleFossRelease --no-daemon
+      - name: Prepare release APK
+        run: |
+          APK=$(find app/build/outputs/apk/foss/release -name '*.apk' | head -n 1)
+          echo "Found APK: $APK"
+          cp "$APK" Messages-arm64-release.apk
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0-b${{ github.run_number }}
+          name: Сообщения v1.0.0-b${{ github.run_number }}
+          files: Messages-arm64-release.apk
