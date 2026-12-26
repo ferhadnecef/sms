@@ -105,10 +105,14 @@ class MainActivity : SimpleActivity() {
         super.onResume()
         updateMenuColors()
         refreshMenuItems()
-        binding.conversationsFab.backgroundTintList =
-            android.content.res.ColorStateList.valueOf(org.fossify.messages.helpers.EmeraldThemeHelper.EMERALD)
-        binding.conversationsFab.imageTintList =
-            android.content.res.ColorStateList.valueOf(android.graphics.Color.parseColor("#042016"))
+        val fabBg = androidx.core.graphics.ColorUtils.blendARGB(
+            org.fossify.messages.helpers.EmeraldThemeHelper.windowBg(this),
+            org.fossify.messages.helpers.EmeraldThemeHelper.EMERALD,
+            0.12f
+        )
+        val fabFg = org.fossify.messages.helpers.EmeraldThemeHelper.bubbleTextColor(this, sent = false)
+        binding.conversationsFab.backgroundTintList = android.content.res.ColorStateList.valueOf(fabBg)
+        binding.conversationsFab.imageTintList = android.content.res.ColorStateList.valueOf(fabFg)
         binding.noConversationsPlaceholder2.setTextColor(org.fossify.messages.helpers.EmeraldThemeHelper.EMERALD_BRIGHT)
 
         getOrCreateConversationsAdapter().apply {

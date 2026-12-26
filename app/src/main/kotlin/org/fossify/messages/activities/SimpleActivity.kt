@@ -6,9 +6,19 @@ import org.fossify.messages.R
 import org.fossify.messages.helpers.EmeraldThemeHelper
 
 open class SimpleActivity : BaseSimpleActivity() {
+    private var spoofOrgPackage = false
+
+    override fun getPackageName(): String =
+        if (spoofOrgPackage) "org.fossify.messages" else super.getPackageName()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         EmeraldThemeHelper.applyBaseColors(this)
-        super.onCreate(savedInstanceState)
+        spoofOrgPackage = true
+        try {
+            super.onCreate(savedInstanceState)
+        } finally {
+            spoofOrgPackage = false
+        }
         EmeraldThemeHelper.applyWindowTheme(this)
     }
 
