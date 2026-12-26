@@ -690,6 +690,7 @@ class ThreadActivity : SimpleActivity() {
     private fun handleItemClick(any: Any) {
         when {
             any is Message && any.isScheduled -> showScheduledMessageInfo(any)
+            any is Message && any.body.trim().isNotEmpty() -> org.fossify.messages.dialogs.SelectTextDialog(this, any.body)
             any is ThreadError -> {
                 binding.messageHolder.threadTypeMessage.setText(any.messageText)
                 messageToResend = any.messageId

@@ -1,6 +1,7 @@
 package org.fossify.messages.dialogs
 
 import org.fossify.commons.activities.BaseSimpleActivity
+import org.fossify.commons.extensions.copyToClipboard
 import org.fossify.commons.extensions.getAlertDialogBuilder
 import org.fossify.commons.extensions.setupDialogStuff
 import org.fossify.messages.databinding.DialogSelectTextBinding
@@ -13,7 +14,10 @@ class SelectTextDialog(val activity: BaseSimpleActivity, val text: String) {
         }
 
         activity.getAlertDialogBuilder()
-            .setPositiveButton(org.fossify.commons.R.string.ok) { _, _ -> { } }
+            .setPositiveButton(org.fossify.commons.R.string.ok) { _, _ -> }
+            .setNeutralButton(org.fossify.commons.R.string.copy_to_clipboard) { _, _ ->
+                activity.copyToClipboard(text)
+            }
             .apply {
                 activity.setupDialogStuff(binding.root, this)
             }

@@ -123,13 +123,9 @@ class ThreadAdapter(
         val isOneItemSelected = isOneItemSelected()
         val selectedMessages = getSelectedItems().filterIsInstance<Message>()
         val hasText = selectedMessages.any { it.body.isNotEmpty() }
-        val showSaveAs = getSelectedItems().all {
-            it is Message && (it.attachment?.attachments?.size ?: 0) > 0
-        } && getSelectedAttachments().isNotEmpty()
 
         menu.apply {
             findItem(R.id.cab_copy_to_clipboard).isVisible = hasText
-            findItem(R.id.cab_save_as).isVisible = showSaveAs
             findItem(R.id.cab_share).isVisible = isOneItemSelected && hasText
             findItem(R.id.cab_forward_message).isVisible = isOneItemSelected
             findItem(R.id.cab_select_text).isVisible = isOneItemSelected && hasText
@@ -145,7 +141,6 @@ class ThreadAdapter(
 
         when (id) {
             R.id.cab_copy_to_clipboard -> copyToClipboard()
-            R.id.cab_save_as -> saveAs()
             R.id.cab_share -> shareText()
             R.id.cab_forward_message -> forwardMessage()
             R.id.cab_select_text -> selectText()
