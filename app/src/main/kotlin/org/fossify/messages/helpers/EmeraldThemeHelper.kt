@@ -1,0 +1,195 @@
+package org.fossify.messages.helpers
+
+import android.content.Context
+import android.content.res.ColorStateList
+import android.content.res.Configuration
+import android.graphics.Color
+import android.graphics.drawable.Drawable
+import android.graphics.drawable.GradientDrawable
+import android.graphics.drawable.RippleDrawable
+import androidx.core.graphics.ColorUtils
+import org.fossify.messages.extensions.config
+
+object EmeraldThemeHelper {
+    const val THEME_AUTO = 0
+    const val THEME_AMOLED = 1
+    const val THEME_LIQUID_GLASS = 2
+    const val THEME_FROSTED_GLASS = 3
+
+    const val DELIVERY_CHECKS = 0
+    const val DELIVERY_DOTS = 1
+    const val DELIVERY_CIRCLES = 2
+    const val DELIVERY_ARROW_CHECK = 3
+    const val DELIVERY_TEXT = 4
+
+    const val EMERALD = 0xFF10B981.toInt()
+    const val EMERALD_BRIGHT = 0xFF34D399.toInt()
+
+    fun isSystemDark(context: Context): Boolean =
+        (context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
+            Configuration.UI_MODE_NIGHT_YES
+
+    fun isDarkEffective(context: Context): Boolean = when (context.config.appThemeMode) {
+        THEME_AMOLED, THEME_LIQUID_GLASS, THEME_FROSTED_GLASS -> true
+        else -> isSystemDark(context)
+    }
+
+    fun applyBaseColors(context: Context) {
+        val cfg = context.config
+        val dark = isDarkEffective(context)
+        val mode = cfg.appThemeMode
+        cfg.disableSystemTheme()
+        cfg.primaryColor = EMERALD
+        cfg.accentColor = EMERALD
+        cfg.backgroundColor = when (mode) {
+            THEME_AMOLED -> Color.BLACK
+            THEME_LIQUID_GLASS -> 0xFF050A08.toInt()
+            THEME_FROSTED_GLASS -> 0xFF070D0B.toInt()
+            else -> if (dark) 0xFF0D1210.toInt() else 0xFFFBFAF7.toInt()
+        }
+        cfg.textColor = if (dark) 0xFFECFDF5.toInt() else 0xFF1D1D1B.toInt()
+    }
+
+    fun glassAlpha(context: Context): Int =
+        ((context.config.glassOpacity.coerceIn(10, 95) * 255f) / 100f).toInt()
+
+    private val rippleColor: ColorStateList by lazy {
+        ColorStateList.valueOf(ColorUtils.setAlphaComponent(EMERALD, 0x33))
+    }
+    private val cardCache = android.util.LruCache<Long, Drawable.ConstantState>(16)
+    private val bubbleCache = android.util.LruCache<Long, Drawable.ConstantState>(16)
+
+    fun cardDrawable(context: Context, cornerDp: Float = 18f, selected: Boolean = false): Drawable {
+        val mode = context.config.appThemeMode
+        val alpha = glassAlpha(context)
+        val dark = isSystemDark(context)
+        val key = (mode.toLong() shl 40) or (alpha.toLong() shl 32) or
+            ((cornerDp * 10f).toLong() shl 4) or (if (selected) 2L else 0L) or (if (dark) 1L else 0L)
+        val cached = cardCache.get(key)
+        if (cached != null) {
+            return cached.newDrawable(context.resources).mutate()
+        }
+        val d = context.resources.displayMetrics.density
+        val fill = when (mode) {
+            THEME_LIQUID_GLASS -> ColorUtils.setAlphaComponent(0xFF1A4D3A.toInt(), alpha)
+            THEME_FROSTED_GLASS -> ColorUtils.setAlphaComponent(0xFF2A4037.toInt(), alpha)
+            THEME_AMOLED -> 0xFF0A0A0A.toInt()
+            else -> if (dark) 0xFF141D19.toInt() else Color.WHITE
+        }
+        val stroke = when {
+            selected -> EMERALD_BRIGHT
+            mode == THEME_LIQUID_GLASS -> ColorUtils.setAlphaComponent(EMERALD_BRIGHT, (alpha * 0.75f).toInt().coerceIn(45, 220))
+            mode == THEME_FROSTED_GLASS -> ColorUtils.setAlphaComponent(0xFFFFFFFF.toInt(), (alpha * 0.35f).toInt().coerceIn(25, 130))
+            mode == THEME_AMOLED -> 0xFF1E2924.toInt()
+            else -> if (dark) 0xFF1F2C26.toInt() else 0xFFDCD8CC.toInt()
+        }
+        val shape = GradientDrawable().apply {
+            cornerRadius = cornerDp * d
+            setColor(fill)
+            setStroke((d * if (selected || mode == THEME_LIQUID_GLASS) 1.2f else 1f).toInt().coerceAtLeast(1), stroke)
+        }
+        val drawable = RippleDrawable(rippleColor, shape, null)
+        drawable.constantState?.let { cardCache.put(key, it) }
+        return drawable
+    }
+
+    fun bubbleDrawable(context: Context, sent: Boolean): Drawable {
+        val mode = context.config.appThemeMode
+        val alpha = glassAlpha(context)
+        val dark = isSystemDark(context)
+        val key = (mode.toLong() shl 40) or (alpha.toLong() shl 32) or (if (sent) 2L else 0L) or (if (dark) 1L else 0L)
+        val cached = bubbleCache.get(key)
+        if (cached != null) {
+            return cached.newDrawable(context.resources).mutate()
+        }
+        val d = context.resources.displayMetrics.density
+        val fill = when (mode) {
+            THEME_LIQUID_GLASS -> if (sent) {
+                ColorUtils.setAlphaComponent(EMERALD, alpha)
+            } else {
+                ColorUtils.setAlphaComponent(0xFF1A4D3A.toInt(), alpha)
+            }
+            THEME_FROSTED_GLASS -> if (sent) {
+                ColorUtils.setAlphaComponent(0xFF1B5E46.toInt(), alpha)
+            } else {
+                ColorUtils.setAlphaComponent(0xFF2A4037.toInt(), alpha)
+            }
+            THEME_AMOLED -> if (sent) 0xFF0D2E22.toInt() else 0xFF111413.toInt()
+            else -> if (dark) {
+                if (sent) 0xFF0D3B2B.toInt() else 0xFF141D19.toInt()
+            } else {
+                if (sent) EMERALD else 0xFFF2EFE7.toInt()
+            }
+        }
+        val stroke = when (mode) {
+            THEME_LIQUID_GLASS -> ColorUtils.setAlphaComponent(if (sent) EMERALD_BRIGHT else 0xFF6EE7B7.toInt(), (alpha * 0.8f).toInt().coerceIn(45, 220))
+            THEME_FROSTED_GLASS -> ColorUtils.setAlphaComponent(0xFFFFFFFF.toInt(), (alpha * 0.35f).toInt().coerceIn(25, 130))
+            THEME_AMOLED -> if (sent) 0xFF1F4D3C.toInt() else 0xFF1F2824.toInt()
+            else -> if (dark) 0xFF1F2C26.toInt() else if (sent) EMERALD else 0xFFDCD8CC.toInt()
+        }
+        val drawable = GradientDrawable().apply {
+            cornerRadius = 18f * d
+            setColor(fill)
+            setStroke((d * if (mode == THEME_LIQUID_GLASS) 1.2f else 1f).toInt().coerceAtLeast(1), stroke)
+        }
+        drawable.constantState?.let { bubbleCache.put(key, it) }
+        return drawable
+    }
+
+    fun windowBg(context: Context): Int {
+        val mode = context.config.appThemeMode
+        val dark = isDarkEffective(context)
+        return when (mode) {
+            THEME_AMOLED -> Color.BLACK
+            THEME_LIQUID_GLASS -> 0xFF050A08.toInt()
+            THEME_FROSTED_GLASS -> 0xFF070D0B.toInt()
+            else -> if (dark) 0xFF0D1210.toInt() else 0xFFFBFAF7.toInt()
+        }
+    }
+
+    fun applyWindowTheme(activity: android.app.Activity) {
+        val bg = windowBg(activity)
+        val dark = isDarkEffective(activity)
+        val fg = if (dark) 0xFFECFDF5.toInt() else 0xFF1D1D1B.toInt()
+        activity.window.decorView.setBackgroundColor(bg)
+        activity.window.statusBarColor = bg
+        activity.window.navigationBarColor = bg
+        androidx.core.view.WindowCompat.getInsetsController(activity.window, activity.window.decorView).apply {
+            isAppearanceLightStatusBars = !dark
+            isAppearanceLightNavigationBars = !dark
+        }
+        flattenAppBars(activity.window.decorView, bg, fg)
+        activity.window.decorView.post { flattenAppBars(activity.window.decorView, bg, fg) }
+    }
+
+    fun flattenAppBars(root: android.view.View, bg: Int, fg: Int) {
+        if (root is com.google.android.material.appbar.AppBarLayout) {
+            root.setBackgroundColor(bg)
+            root.elevation = 0f
+            root.stateListAnimator = null
+            root.addOnLayoutChangeListener { v, _, _, _, _, _, _, _, _ ->
+                v.setBackgroundColor(bg)
+            }
+        } else if (root is androidx.appcompat.widget.Toolbar) {
+            root.setBackgroundColor(bg)
+            root.setTitleTextColor(fg)
+            root.setSubtitleTextColor(androidx.core.graphics.ColorUtils.setAlphaComponent(fg, 0xB0))
+            root.navigationIcon?.setTint(fg)
+            root.overflowIcon?.setTint(fg)
+        }
+        if (root is android.view.ViewGroup) {
+            for (i in 0 until root.childCount) {
+                flattenAppBars(root.getChildAt(i), bg, fg)
+            }
+        }
+    }
+
+    fun bubbleTextColor(context: Context, sent: Boolean): Int {
+        val mode = context.config.appThemeMode
+        return if (mode == THEME_AUTO && !isSystemDark(context)) {
+            if (sent) Color.WHITE else 0xFF1D1D1B.toInt()
+        } else {
+            0xFFECFDF5.toInt()
+        }
+    }
+}
