@@ -106,14 +106,6 @@ class MainActivity : SimpleActivity() {
         super.onResume()
         updateMenuColors()
         refreshMenuItems()
-        val fabBg = androidx.core.graphics.ColorUtils.blendARGB(
-            org.fossify.messages.helpers.EmeraldThemeHelper.windowBg(this),
-            org.fossify.messages.helpers.EmeraldThemeHelper.EMERALD,
-            0.12f
-        )
-        val fabFg = org.fossify.messages.helpers.EmeraldThemeHelper.bubbleTextColor(this, sent = false)
-        binding.conversationsFab.backgroundTintList = android.content.res.ColorStateList.valueOf(fabBg)
-        binding.conversationsFab.imageTintList = android.content.res.ColorStateList.valueOf(fabFg)
         binding.noConversationsPlaceholder2.setTextColor(org.fossify.messages.helpers.EmeraldThemeHelper.EMERALD_BRIGHT)
 
         getOrCreateConversationsAdapter().apply {
@@ -135,6 +127,8 @@ class MainActivity : SimpleActivity() {
 
         updateTextColors(binding.mainCoordinator)
         clearSearchToolbarBackground()
+        applyFabColors()
+        binding.conversationsFab.post { applyFabColors() }
         binding.searchHolder.setBackgroundColor(getProperBackgroundColor())
 
         val properPrimaryColor = getProperPrimaryColor()
@@ -219,6 +213,21 @@ class MainActivity : SimpleActivity() {
     private fun storeStateVariables() {
         storedTextColor = getProperTextColor()
         storedFontSize = config.fontSize
+    }
+
+    private fun applyFabColors() {
+        val searchHolderView = binding.mainMenu.requireToolbar().parent as? android.view.View
+        val fabBg = searchHolderView?.backgroundTintList?.defaultColor
+            ?: (searchHolderView?.background as? android.graphics.drawable.GradientDrawable)?.color?.defaultColor
+            ?: (searchHolderView?.background as? android.graphics.drawable.ColorDrawable)?.color
+            ?: androidx.core.graphics.ColorUtils.blendARGB(
+                org.fossify.messages.helpers.EmeraldThemeHelper.windowBg(this),
+                org.fossify.messages.helpers.EmeraldThemeHelper.EMERALD,
+                0.16f
+            )
+        val fabFg = org.fossify.messages.helpers.EmeraldThemeHelper.bubbleTextColor(this, sent = false)
+        binding.conversationsFab.backgroundTintList = android.content.res.ColorStateList.valueOf(fabBg)
+        binding.conversationsFab.imageTintList = android.content.res.ColorStateList.valueOf(fabFg)
     }
 
     private fun updateMenuColors() {
