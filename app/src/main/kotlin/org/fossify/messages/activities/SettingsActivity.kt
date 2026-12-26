@@ -190,13 +190,17 @@ class SettingsActivity : SimpleActivity() {
     }
 
     private fun setupGlassOpacity() = binding.apply {
+        fun updatePreview() {
+            settingsGlassOpacityValue.text = "${config.glassOpacity}%"
+            settingsGlassPreview.background = org.fossify.messages.helpers.EmeraldThemeHelper.cardDrawable(this@SettingsActivity, 16f)
+        }
         settingsGlassOpacitySeek.progress = (config.glassOpacity - 10).coerceIn(0, 85)
-        settingsGlassOpacityValue.text = "${config.glassOpacity}%"
+        updatePreview()
         settingsGlassOpacitySeek.setOnSeekBarChangeListener(object : android.widget.SeekBar.OnSeekBarChangeListener {
             override fun onProgressChanged(seekBar: android.widget.SeekBar?, progress: Int, fromUser: Boolean) {
                 val pct = (progress + 10).coerceIn(10, 95)
-                settingsGlassOpacityValue.text = "$pct%"
                 if (fromUser) config.glassOpacity = pct
+                updatePreview()
             }
             override fun onStartTrackingTouch(seekBar: android.widget.SeekBar?) = Unit
             override fun onStopTrackingTouch(seekBar: android.widget.SeekBar?) {

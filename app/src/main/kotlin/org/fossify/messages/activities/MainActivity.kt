@@ -81,6 +81,7 @@ class MainActivity : SimpleActivity() {
 
     private var storedTextColor = 0
     private var storedFontSize = 0
+    private var storedThemeKey = ""
     private var lastSearchedText = ""
     private var bus: EventBus? = null
 
@@ -122,6 +123,11 @@ class MainActivity : SimpleActivity() {
 
             if (storedFontSize != config.fontSize) {
                 updateFontSize()
+            }
+            val themeKey = "${config.appThemeMode}:${config.glassOpacity}"
+            if (storedThemeKey != themeKey) {
+                storedThemeKey = themeKey
+                notifyDataSetChanged()
             }
 
             updateDrafts()

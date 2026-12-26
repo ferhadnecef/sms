@@ -58,15 +58,15 @@ object EmeraldThemeHelper {
         val mode = context.config.appThemeMode
         val alpha = glassAlpha(context)
         val fill = when (mode) {
-            THEME_LIQUID_GLASS -> ColorUtils.setAlphaComponent(0xFF0E2119.toInt(), alpha)
-            THEME_FROSTED_GLASS -> ColorUtils.setAlphaComponent(0xFF16241E.toInt(), (alpha * 1.15f).toInt().coerceAtMost(245))
+            THEME_LIQUID_GLASS -> ColorUtils.setAlphaComponent(0xFF1A4D3A.toInt(), alpha)
+            THEME_FROSTED_GLASS -> ColorUtils.setAlphaComponent(0xFF2A4037.toInt(), alpha)
             THEME_AMOLED -> 0xFF0A0A0A.toInt()
             else -> if (isSystemDark(context)) 0xFF141D19.toInt() else Color.WHITE
         }
         val stroke = when {
             selected -> EMERALD_BRIGHT
-            mode == THEME_LIQUID_GLASS -> ColorUtils.setAlphaComponent(EMERALD_BRIGHT, 0x70)
-            mode == THEME_FROSTED_GLASS -> ColorUtils.setAlphaComponent(0xFFFFFFFF.toInt(), 0x26)
+            mode == THEME_LIQUID_GLASS -> ColorUtils.setAlphaComponent(EMERALD_BRIGHT, (alpha * 0.75f).toInt().coerceIn(45, 220))
+            mode == THEME_FROSTED_GLASS -> ColorUtils.setAlphaComponent(0xFFFFFFFF.toInt(), (alpha * 0.35f).toInt().coerceIn(25, 130))
             mode == THEME_AMOLED -> 0xFF1E2924.toInt()
             else -> if (isSystemDark(context)) 0xFF1F2C26.toInt() else 0xFFDCD8CC.toInt()
         }
@@ -84,14 +84,14 @@ object EmeraldThemeHelper {
         val alpha = glassAlpha(context)
         val fill = when (mode) {
             THEME_LIQUID_GLASS -> if (sent) {
-                ColorUtils.setAlphaComponent(EMERALD, (alpha * 0.55f).toInt().coerceIn(45, 200))
+                ColorUtils.setAlphaComponent(EMERALD, alpha)
             } else {
-                ColorUtils.setAlphaComponent(0xFF0F2119.toInt(), alpha)
+                ColorUtils.setAlphaComponent(0xFF1A4D3A.toInt(), alpha)
             }
             THEME_FROSTED_GLASS -> if (sent) {
-                ColorUtils.setAlphaComponent(0xFF144232.toInt(), (alpha * 0.9f).toInt().coerceIn(75, 235))
+                ColorUtils.setAlphaComponent(0xFF1B5E46.toInt(), alpha)
             } else {
-                ColorUtils.setAlphaComponent(0xFF182420.toInt(), (alpha * 0.95f).toInt().coerceIn(80, 240))
+                ColorUtils.setAlphaComponent(0xFF2A4037.toInt(), alpha)
             }
             THEME_AMOLED -> if (sent) 0xFF0D2E22.toInt() else 0xFF111413.toInt()
             else -> if (isSystemDark(context)) {
@@ -101,8 +101,8 @@ object EmeraldThemeHelper {
             }
         }
         val stroke = when (mode) {
-            THEME_LIQUID_GLASS -> ColorUtils.setAlphaComponent(if (sent) EMERALD_BRIGHT else 0xFF6EE7B7.toInt(), if (sent) 0x99 else 0x45)
-            THEME_FROSTED_GLASS -> ColorUtils.setAlphaComponent(0xFFFFFFFF.toInt(), if (sent) 0x33 else 0x22)
+            THEME_LIQUID_GLASS -> ColorUtils.setAlphaComponent(if (sent) EMERALD_BRIGHT else 0xFF6EE7B7.toInt(), (alpha * 0.8f).toInt().coerceIn(45, 220))
+            THEME_FROSTED_GLASS -> ColorUtils.setAlphaComponent(0xFFFFFFFF.toInt(), (alpha * 0.35f).toInt().coerceIn(25, 130))
             THEME_AMOLED -> if (sent) 0xFF1F4D3C.toInt() else 0xFF1F2824.toInt()
             else -> if (isSystemDark(context)) 0xFF1F2C26.toInt() else if (sent) EMERALD else 0xFFDCD8CC.toInt()
         }
