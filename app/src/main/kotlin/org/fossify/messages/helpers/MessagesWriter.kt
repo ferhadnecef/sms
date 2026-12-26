@@ -6,7 +6,6 @@ import android.net.Uri
 import android.provider.Telephony.Mms
 import android.provider.Telephony.Sms
 import android.util.Base64
-import com.google.android.mms.pdu_alt.PduHeaders
 import android.provider.Telephony.Threads
 import org.fossify.commons.extensions.getLongValue
 import org.fossify.commons.extensions.queryCursor
@@ -69,8 +68,8 @@ class MessagesWriter(private val context: Context) {
 
     private fun getMmsThreadId(mmsBackup: MmsBackup): Long {
         val address = when (mmsBackup.messageBox) {
-            Mms.MESSAGE_BOX_INBOX -> mmsBackup.addresses.firstOrNull { it.type == PduHeaders.FROM }?.address
-            else -> mmsBackup.addresses.firstOrNull { it.type == PduHeaders.TO }?.address
+            Mms.MESSAGE_BOX_INBOX -> mmsBackup.addresses.firstOrNull { it.type == 137 }?.address // PduHeaders.FROM
+            else -> mmsBackup.addresses.firstOrNull { it.type == 151 }?.address // PduHeaders.TO
         }
         return if (!address.isNullOrEmpty()) {
             Threads.getOrCreateThreadId(context, address)

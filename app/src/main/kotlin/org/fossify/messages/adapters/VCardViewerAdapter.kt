@@ -71,24 +71,12 @@ class VCardViewerAdapter(
                     setTextSize(TypedValue.COMPLEX_UNIT_PX, fontSize * 1.1f)
                 }
                 itemContactImage.apply {
-                    val photo = item.vCard.photos.firstOrNull()
                     val placeholder = if (name != null) {
                         SimpleContactsHelper(context).getContactLetterIcon(name).toDrawable(resources)
                     } else {
                         null
                     }
-
-                    val roundingRadius = resources.getDimensionPixelSize(org.fossify.commons.R.dimen.big_margin)
-                    val transformation = RoundedCorners(roundingRadius)
-                    val options = RequestOptions()
-                        .diskCacheStrategy(DiskCacheStrategy.RESOURCE)
-                        .placeholder(placeholder)
-                        .transform(transformation)
-                    Glide.with(this)
-                        .load(photo?.data ?: photo?.url)
-                        .apply(options)
-                        .transition(DrawableTransitionOptions.withCrossFade())
-                        .into(this)
+                    setImageDrawable(placeholder)
                 }
                 expandCollapseIcon.apply {
                     val expandCollapseDrawable = if (item.expanded) {

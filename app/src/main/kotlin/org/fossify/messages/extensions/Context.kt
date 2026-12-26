@@ -24,7 +24,6 @@ import androidx.core.net.toUri
 import com.bumptech.glide.Glide
 import com.bumptech.glide.load.engine.DiskCacheStrategy
 import com.bumptech.glide.request.RequestOptions
-import com.google.android.mms.pdu_alt.PduHeaders
 import org.fossify.commons.extensions.areDigitsOnly
 import org.fossify.commons.extensions.getBlockedNumbers
 import org.fossify.commons.extensions.getIntValue
@@ -306,7 +305,7 @@ fun Context.getMMSSender(msgId: Long): String {
     )
 
     val selection = "${Mms.Addr.TYPE} = ?"
-    val selectionArgs = arrayOf(PduHeaders.FROM.toString())
+    val selectionArgs = arrayOf("137") // PduHeaders.FROM
 
     try {
         val cursor = contentResolver.query(uri, projection, selection, selectionArgs, null)

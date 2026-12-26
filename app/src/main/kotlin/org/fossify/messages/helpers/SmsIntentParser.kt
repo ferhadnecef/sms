@@ -2,7 +2,6 @@ package org.fossify.messages.helpers
 
 import android.content.Intent
 import android.net.Uri
-import com.google.android.mms.ContentType
 import java.io.UnsupportedEncodingException
 import java.net.URLDecoder
 
@@ -55,7 +54,7 @@ object SmsIntentParser {
     private fun extractBodyFromIntent(intent: Intent): String? {
         val uriBody = extractBodyFromUri(intent.data)
         val smsBody = intent.getStringExtra(SMS_BODY)
-        val extraText = if (ContentType.TEXT_PLAIN == intent.type) {
+        val extraText = if ("text/plain" == intent.type) {
             intent.getStringExtra(Intent.EXTRA_TEXT)
         } else {
             // Invalid URL, probably

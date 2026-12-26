@@ -38,7 +38,7 @@ class MessagingUtils(val context: Context) {
             put(Sms.BODY, text)
 
             // insert subscription id only if it is a valid one.
-            if (subId != Settings.DEFAULT_SUBSCRIPTION_ID) {
+            if (subId != SmsSettings.DEFAULT_SUBSCRIPTION_ID) {
                 put(Sms.SUBSCRIPTION_ID, subId)
             }
 
