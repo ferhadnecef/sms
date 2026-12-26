@@ -163,4 +163,12 @@ class Config(context: Context) : BaseConfig(context) {
         get() = prefs.getBoolean(KEEP_CONVERSATIONS_ARCHIVED, false)
         set(keepConversationsArchived) = prefs.edit()
             .putBoolean(KEEP_CONVERSATIONS_ARCHIVED, keepConversationsArchived).apply()
+
+    fun disableSystemTheme() {
+        prefs.edit()
+            .putBoolean("is_using_system_theme", false)
+            .putBoolean("is_using_auto_theme", false)
+            .putBoolean("is_using_shared_theme", false)
+            .apply()
+    }
 }

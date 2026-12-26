@@ -38,11 +38,7 @@ object EmeraldThemeHelper {
         val cfg = context.config
         val dark = isDarkEffective(context)
         val mode = cfg.appThemeMode
-        cfg.prefs.edit()
-            .putBoolean("is_using_system_theme", false)
-            .putBoolean("is_using_auto_theme", false)
-            .putBoolean("is_using_shared_theme", false)
-            .apply()
+        cfg.disableSystemTheme()
         cfg.primaryColor = EMERALD
         cfg.accentColor = EMERALD
         cfg.backgroundColor = when (mode) {
