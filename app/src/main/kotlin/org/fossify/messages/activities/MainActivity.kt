@@ -244,6 +244,16 @@ class MainActivity : SimpleActivity() {
         val toolbar = binding.mainMenu.requireToolbar()
         clearOpaqueBackgrounds(toolbar)
         (toolbar.parent as? android.view.ViewGroup)?.let { parent ->
+            val marginPx = (12 * resources.displayMetrics.density).toInt()
+            (parent.layoutParams as? android.view.ViewGroup.MarginLayoutParams)?.let { lp ->
+                if (lp.marginStart != marginPx || lp.marginEnd != marginPx) {
+                    lp.marginStart = marginPx
+                    lp.marginEnd = marginPx
+                    parent.layoutParams = lp
+                }
+            }
+            parent.backgroundTintList = null
+            parent.background = org.fossify.messages.helpers.EmeraldThemeHelper.cardDrawable(this, 16f)
             for (i in 0 until parent.childCount) {
                 val child = parent.getChildAt(i)
                 if (child.background is android.graphics.drawable.ColorDrawable) {

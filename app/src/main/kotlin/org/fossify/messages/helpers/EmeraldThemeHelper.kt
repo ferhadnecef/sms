@@ -56,19 +56,11 @@ object EmeraldThemeHelper {
     private val rippleColor: ColorStateList by lazy {
         ColorStateList.valueOf(ColorUtils.setAlphaComponent(EMERALD, 0x33))
     }
-    private val cardCache = android.util.LruCache<Long, Drawable.ConstantState>(16)
-    private val bubbleCache = android.util.LruCache<Long, Drawable.ConstantState>(16)
 
-    fun cardDrawable(context: Context, cornerDp: Float = 18f, selected: Boolean = false): Drawable {
+    fun cardDrawable(context: Context, cornerDp: Float = 16f, selected: Boolean = false): Drawable {
         val mode = context.config.appThemeMode
         val alpha = glassAlpha(context)
         val dark = isSystemDark(context)
-        val key = (mode.toLong() shl 40) or (alpha.toLong() shl 32) or
-            ((cornerDp * 10f).toLong() shl 4) or (if (selected) 2L else 0L) or (if (dark) 1L else 0L)
-        val cached = cardCache.get(key)
-        if (cached != null) {
-            return cached.newDrawable(context.resources).mutate()
-        }
         val d = context.resources.displayMetrics.density
         val fill = when (mode) {
             THEME_LIQUID_GLASS -> ColorUtils.setAlphaComponent(0xFF1A4D3A.toInt(), alpha)
@@ -88,20 +80,13 @@ object EmeraldThemeHelper {
             setColor(fill)
             setStroke((d * if (selected || mode == THEME_LIQUID_GLASS) 1.2f else 1f).toInt().coerceAtLeast(1), stroke)
         }
-        val drawable = RippleDrawable(rippleColor, shape, null)
-        drawable.constantState?.let { cardCache.put(key, it) }
-        return drawable
+        return RippleDrawable(rippleColor, shape, null)
     }
 
     fun bubbleDrawable(context: Context, sent: Boolean): Drawable {
         val mode = context.config.appThemeMode
         val alpha = glassAlpha(context)
         val dark = isSystemDark(context)
-        val key = (mode.toLong() shl 40) or (alpha.toLong() shl 32) or (if (sent) 2L else 0L) or (if (dark) 1L else 0L)
-        val cached = bubbleCache.get(key)
-        if (cached != null) {
-            return cached.newDrawable(context.resources).mutate()
-        }
         val d = context.resources.displayMetrics.density
         val fill = when (mode) {
             THEME_LIQUID_GLASS -> if (sent) {
@@ -127,13 +112,11 @@ object EmeraldThemeHelper {
             THEME_AMOLED -> if (sent) 0xFF1F4D3C.toInt() else 0xFF1F2824.toInt()
             else -> if (dark) 0xFF1F2C26.toInt() else if (sent) EMERALD else 0xFFDCD8CC.toInt()
         }
-        val drawable = GradientDrawable().apply {
-            cornerRadius = 18f * d
+        return GradientDrawable().apply {
+            cornerRadius = 16f * d
             setColor(fill)
             setStroke((d * if (mode == THEME_LIQUID_GLASS) 1.2f else 1f).toInt().coerceAtLeast(1), stroke)
         }
-        drawable.constantState?.let { bubbleCache.put(key, it) }
-        return drawable
     }
 
     fun windowBg(context: Context): Int {

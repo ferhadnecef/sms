@@ -149,7 +149,7 @@ abstract class BaseConversationsAdapter(
     private fun setupView(view: View, conversation: Conversation) {
         ItemConversationBinding.bind(view).apply {
             val isSelected = selectedKeys.contains(conversation.hashCode())
-            root.background = org.fossify.messages.helpers.EmeraldThemeHelper.cardDrawable(activity, 18f, isSelected)
+            root.background = org.fossify.messages.helpers.EmeraldThemeHelper.cardDrawable(activity, 16f, isSelected)
             val smsDraft = drafts[conversation.threadId]
             draftIndicator.beVisibleIf(!smsDraft.isNullOrEmpty())
             draftIndicator.setTextColor(properPrimaryColor)
