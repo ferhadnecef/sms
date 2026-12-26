@@ -134,6 +134,7 @@ class MainActivity : SimpleActivity() {
         }
 
         updateTextColors(binding.mainCoordinator)
+        clearSearchToolbarBackground()
         binding.searchHolder.setBackgroundColor(getProperBackgroundColor())
 
         val properPrimaryColor = getProperPrimaryColor()
@@ -222,6 +223,36 @@ class MainActivity : SimpleActivity() {
 
     private fun updateMenuColors() {
         binding.mainMenu.updateColors()
+        clearSearchToolbarBackground()
+        binding.mainMenu.requireToolbar().post { clearSearchToolbarBackground() }
+    }
+
+    private fun clearSearchToolbarBackground() {
+        val toolbar = binding.mainMenu.requireToolbar()
+        clearOpaqueBackgrounds(toolbar)
+        (toolbar.parent as? android.view.ViewGroup)?.let { parent ->
+            for (i in 0 until parent.childCount) {
+                val child = parent.getChildAt(i)
+                if (child.background is android.graphics.drawable.ColorDrawable) {
+                    child.background = null
+                }
+            }
+        }
+    }
+
+    private fun clearOpaqueBackgrounds(view: android.view.View) {
+        if (view is androidx.appcompat.widget.Toolbar || view is androidx.appcompat.widget.ActionMenuView) {
+            view.background = null
+        } else if (view.background is android.graphics.drawable.ColorDrawable ||
+            view.background is com.google.android.material.shape.MaterialShapeDrawable
+        ) {
+            view.background = null
+        }
+        if (view is android.view.ViewGroup) {
+            for (i in 0 until view.childCount) {
+                clearOpaqueBackgrounds(view.getChildAt(i))
+            }
+        }
     }
 
     private fun loadMessages() {
