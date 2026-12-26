@@ -3,7 +3,7 @@ package org.fossify.messages.services
 import android.app.Service
 import android.content.Intent
 import android.net.Uri
-import com.klinker.android.send_message.Settings
+import org.fossify.messages.messaging.SmsSettings
 import org.fossify.messages.messaging.sendMessageCompat
 
 class HeadlessSmsSendService : Service() {
@@ -19,7 +19,7 @@ class HeadlessSmsSendService : Service() {
             val text = intent.getStringExtra(Intent.EXTRA_TEXT)
             if (!text.isNullOrEmpty()) {
                 val addresses = listOf(number)
-                val subId = Settings.DEFAULT_SUBSCRIPTION_ID
+                val subId = SmsSettings.DEFAULT_SUBSCRIPTION_ID
                 sendMessageCompat(text, addresses, subId, emptyList())
             }
         } catch (ignored: Exception) {

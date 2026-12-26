@@ -1,7 +1,15 @@
 package org.fossify.messages.messaging
 
 import android.telephony.SmsManager
-import com.klinker.android.send_message.Settings
+
+class SmsSettings(
+    var subscriptionId: Int = DEFAULT_SUBSCRIPTION_ID,
+    var deliveryReports: Boolean = false
+) {
+    companion object {
+        const val DEFAULT_SUBSCRIPTION_ID = -1
+    }
+}
 
 private var smsManagerInstance: SmsManager? = null
 private var associatedSubId: Int = -1
@@ -9,7 +17,7 @@ private var associatedSubId: Int = -1
 @Suppress("DEPRECATION")
 fun getSmsManager(subId: Int): SmsManager {
     if (smsManagerInstance == null || subId != associatedSubId) {
-        smsManagerInstance = if (subId != Settings.DEFAULT_SUBSCRIPTION_ID) {
+        smsManagerInstance = if (subId != SmsSettings.DEFAULT_SUBSCRIPTION_ID) {
             try {
                 smsManagerInstance = SmsManager.getSmsManagerForSubscriptionId(subId)
             } catch (e: Exception) {

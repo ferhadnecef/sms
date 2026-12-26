@@ -4,7 +4,6 @@ import android.content.Context
 import android.telephony.SmsMessage
 import android.util.Patterns
 import android.widget.Toast.LENGTH_LONG
-import com.klinker.android.send_message.Settings
 import org.fossify.commons.extensions.showErrorToast
 import org.fossify.commons.extensions.toast
 import org.fossify.commons.helpers.ensureBackgroundThread
@@ -18,18 +17,13 @@ import org.fossify.messages.messaging.SmsException.Companion.ERROR_PERSISTING_ME
 import org.fossify.messages.messaging.SmsException.Companion.ERROR_SENDING_MESSAGE
 import org.fossify.messages.models.Attachment
 
-@Deprecated("TODO: Move/rewrite messaging config code into the app.")
-fun Context.getSendMessageSettings(): Settings {
-    val settings = Settings()
-    settings.useSystemSending = true
-    settings.deliveryReports = config.enableDeliveryReports
-    settings.sendLongAsMms = config.sendLongMessageMMS
-    settings.sendLongAsMmsAfter = 1
-    settings.group = config.sendGroupMessageMMS
-    return settings
+fun Context.getSendMessageSettings(): SmsSettings {
+    return SmsSettings(
+        deliveryReports = config.enableDeliveryReports
+    )
 }
 
-fun Context.isLongMmsMessage(text: String, settings: Settings = getSendMessageSettings()): Boolean = false
+fun Context.isLongMmsMessage(text: String, settings: SmsSettings = getSendMessageSettings()): Boolean = false
 
 /** Sends the message using the in-app SmsManager API wrappers if it's an SMS or using android-smsmms for MMS. */
 fun Context.sendMessageCompat(

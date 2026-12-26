@@ -167,7 +167,7 @@
         </receiver>
 
         <receiver
-            android:name="com.android.mms.transaction.PushReceiver"
+            android:name=".receivers.MmsReceiver"
             android:exported="true"
             android:permission="android.permission.BROADCAST_WAP_PUSH">
             <intent-filter>
@@ -177,16 +177,6 @@
                 <data android:mimeType="application/vnd.wap.sic" />
             </intent-filter>
         </receiver>
-
-        <receiver
-            android:name=".receivers.MmsSentReceiver"
-            android:exported="false"
-            android:taskAffinity="com.klinker.android.messaging.MMS_SENT" />
-
-        <receiver
-            android:name=".receivers.MmsReceiver"
-            android:exported="true"
-            android:taskAffinity="com.klinker.android.messaging.MMS_RECEIVED" />
 
         <receiver
             android:name=".receivers.MarkAsReadReceiver"

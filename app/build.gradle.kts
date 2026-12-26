@@ -66,6 +66,18 @@ android {
         }
     }
 
+    packaging {
+        resources {
+            excludes += listOf(
+                "DebugProbesKt.bin",
+                "LICENSES",
+                "META-INF/LICENSE*",
+                "META-INF/NOTICE*",
+                "META-INF/*.version"
+            )
+        }
+    }
+
     buildFeatures {
         viewBinding = true
         buildConfig = true
@@ -146,12 +158,10 @@ dependencies {
     implementation(libs.fossify.commons)
     implementation(libs.eventbus)
     implementation(libs.indicator.fast.scroll)
-    implementation(libs.mmslib)
     implementation(libs.androidx.swiperefreshlayout)
     implementation(libs.androidx.constraintlayout)
     implementation(libs.androidx.documentfile)
     implementation(libs.androidx.lifecycle.process)
-    implementation(libs.ez.vcard)
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.bundles.room)
     ksp(libs.androidx.room.compiler)

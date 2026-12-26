@@ -8,17 +8,11 @@ import android.net.Uri
 import android.provider.Telephony.Sms
 import android.telephony.SmsMessage
 import android.widget.Toast
-import com.klinker.android.send_message.Message
-import com.klinker.android.send_message.Settings
-import com.klinker.android.send_message.Transaction
 import org.fossify.commons.extensions.showErrorToast
 import org.fossify.commons.extensions.toast
 import org.fossify.messages.extensions.getThreadId
-import org.fossify.messages.extensions.isPlainTextMimeType
 import org.fossify.messages.extensions.smsSender
 import org.fossify.messages.messaging.SmsException.Companion.ERROR_PERSISTING_MESSAGE
-import org.fossify.messages.models.Attachment
-import org.fossify.messages.receivers.MmsSentReceiver
 
 class MessagingUtils(val context: Context) {
 
@@ -151,48 +145,6 @@ class MessagingUtils(val context: Context) {
         val pdu = intent.getByteArrayExtra("pdu")
         val format = intent.getStringExtra("format")
         return SmsMessage.createFromPdu(pdu, format)
-    }
-
-    @Deprecated("TODO: Move/rewrite MMS code into the app.")
-    fun sendMmsMessage(
-        text: String,
-        addresses: List<String>,
-        attachment: Attachment?,
-        settings: Settings,
-        messageId: Long? = null
-    ) {
-        val transaction = Transaction(context, settings)
-        val message = Message(text, addresses.toTypedArray())
-
-        if (attachment != null) {
-            try {
-                val uri = attachment.getUri()
-                context.contentResolver.openInputStream(uri)?.use {
-                    val bytes = it.readBytes()
-                    val mimeType = if (attachment.mimetype.isPlainTextMimeType()) {
-                        "application/txt"
-                    } else {
-                        attachment.mimetype
-                    }
-                    val name = attachment.filename
-                    message.addMedia(bytes, mimeType, name, name)
-                }
-            } catch (e: Exception) {
-                context.showErrorToast(e)
-            } catch (e: Error) {
-                context.showErrorToast(e.localizedMessage ?: context.getString(org.fossify.commons.R.string.unknown_error_occurred))
-            }
-        }
-
-        val mmsSentIntent = Intent(context, MmsSentReceiver::class.java)
-        mmsSentIntent.putExtra(MmsSentReceiver.EXTRA_ORIGINAL_RESENT_MESSAGE_ID, messageId)
-        transaction.setExplicitBroadcastForSentMms(mmsSentIntent)
-
-        try {
-            transaction.sendNewMessage(message)
-        } catch (e: Exception) {
-            context.showErrorToast(e)
-        }
     }
 
     fun maybeShowErrorToast(resultCode: Int, errorCode: Int, noDefault: Boolean = false) {

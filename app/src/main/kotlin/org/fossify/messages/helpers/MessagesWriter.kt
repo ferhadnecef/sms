@@ -7,7 +7,7 @@ import android.provider.Telephony.Mms
 import android.provider.Telephony.Sms
 import android.util.Base64
 import com.google.android.mms.pdu_alt.PduHeaders
-import com.klinker.android.send_message.Utils
+import android.provider.Telephony.Threads
 import org.fossify.commons.extensions.getLongValue
 import org.fossify.commons.extensions.queryCursor
 import org.fossify.commons.helpers.isRPlus
@@ -24,7 +24,7 @@ class MessagesWriter(private val context: Context) {
 
     fun writeSmsMessage(smsBackup: SmsBackup) {
         val contentValues = smsBackup.toContentValues()
-        val threadId = Utils.getOrCreateThreadId(context, smsBackup.address)
+        val threadId = Threads.getOrCreateThreadId(context, smsBackup.address)
         contentValues.put(Sms.THREAD_ID, threadId)
         if (!smsExist(smsBackup)) {
             modifiedThreadIds.add(threadId)
@@ -73,7 +73,7 @@ class MessagesWriter(private val context: Context) {
             else -> mmsBackup.addresses.firstOrNull { it.type == PduHeaders.TO }?.address
         }
         return if (!address.isNullOrEmpty()) {
-            Utils.getOrCreateThreadId(context, address)
+            Threads.getOrCreateThreadId(context, address)
         } else {
             INVALID_ID
         }
