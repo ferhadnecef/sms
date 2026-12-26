@@ -52,7 +52,7 @@ const val APP_THEME_MODE = "app_theme_mode"
 const val GLASS_OPACITY = "glass_opacity"
 const val DELIVERY_STYLE = "delivery_style"
 
-private const val PATH = "org.fossify.org.fossify.messages.action."
+private const val PATH = "com.ferhad.sms.action."
 const val MARK_AS_READ = PATH + "mark_as_read"
 const val REPLY = PATH + "reply"
 

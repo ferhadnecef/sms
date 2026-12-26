@@ -53,35 +53,56 @@ object EmeraldThemeHelper {
     fun glassAlpha(context: Context): Int =
         ((context.config.glassOpacity.coerceIn(10, 95) * 255f) / 100f).toInt()
 
+    private val rippleColor: ColorStateList by lazy {
+        ColorStateList.valueOf(ColorUtils.setAlphaComponent(EMERALD, 0x33))
+    }
+    private val cardCache = HashMap<Long, Drawable.ConstantState>()
+    private val bubbleCache = HashMap<Long, Drawable.ConstantState>()
+
     fun cardDrawable(context: Context, cornerDp: Float = 18f, selected: Boolean = false): Drawable {
-        val d = context.resources.displayMetrics.density
         val mode = context.config.appThemeMode
         val alpha = glassAlpha(context)
+        val dark = isSystemDark(context)
+        val key = (mode.toLong() shl 40) or (alpha.toLong() shl 32) or
+            ((cornerDp * 10f).toLong() shl 4) or (if (selected) 2L else 0L) or (if (dark) 1L else 0L)
+        val cached = cardCache[key]
+        if (cached != null) {
+            return cached.newDrawable(context.resources).mutate()
+        }
+        val d = context.resources.displayMetrics.density
         val fill = when (mode) {
             THEME_LIQUID_GLASS -> ColorUtils.setAlphaComponent(0xFF1A4D3A.toInt(), alpha)
             THEME_FROSTED_GLASS -> ColorUtils.setAlphaComponent(0xFF2A4037.toInt(), alpha)
             THEME_AMOLED -> 0xFF0A0A0A.toInt()
-            else -> if (isSystemDark(context)) 0xFF141D19.toInt() else Color.WHITE
+            else -> if (dark) 0xFF141D19.toInt() else Color.WHITE
         }
         val stroke = when {
             selected -> EMERALD_BRIGHT
             mode == THEME_LIQUID_GLASS -> ColorUtils.setAlphaComponent(EMERALD_BRIGHT, (alpha * 0.75f).toInt().coerceIn(45, 220))
             mode == THEME_FROSTED_GLASS -> ColorUtils.setAlphaComponent(0xFFFFFFFF.toInt(), (alpha * 0.35f).toInt().coerceIn(25, 130))
             mode == THEME_AMOLED -> 0xFF1E2924.toInt()
-            else -> if (isSystemDark(context)) 0xFF1F2C26.toInt() else 0xFFDCD8CC.toInt()
+            else -> if (dark) 0xFF1F2C26.toInt() else 0xFFDCD8CC.toInt()
         }
         val shape = GradientDrawable().apply {
             cornerRadius = cornerDp * d
             setColor(fill)
             setStroke((d * if (selected || mode == THEME_LIQUID_GLASS) 1.2f else 1f).toInt().coerceAtLeast(1), stroke)
         }
-        return RippleDrawable(ColorStateList.valueOf(ColorUtils.setAlphaComponent(EMERALD, 0x33)), shape, null)
+        val drawable = RippleDrawable(rippleColor, shape, null)
+        drawable.constantState?.let { cardCache[key] = it }
+        return drawable
     }
 
     fun bubbleDrawable(context: Context, sent: Boolean): Drawable {
-        val d = context.resources.displayMetrics.density
         val mode = context.config.appThemeMode
         val alpha = glassAlpha(context)
+        val dark = isSystemDark(context)
+        val key = (mode.toLong() shl 40) or (alpha.toLong() shl 32) or (if (sent) 2L else 0L) or (if (dark) 1L else 0L)
+        val cached = bubbleCache[key]
+        if (cached != null) {
+            return cached.newDrawable(context.resources).mutate()
+        }
+        val d = context.resources.displayMetrics.density
         val fill = when (mode) {
             THEME_LIQUID_GLASS -> if (sent) {
                 ColorUtils.setAlphaComponent(EMERALD, alpha)
@@ -94,7 +115,7 @@ object EmeraldThemeHelper {
                 ColorUtils.setAlphaComponent(0xFF2A4037.toInt(), alpha)
             }
             THEME_AMOLED -> if (sent) 0xFF0D2E22.toInt() else 0xFF111413.toInt()
-            else -> if (isSystemDark(context)) {
+            else -> if (dark) {
                 if (sent) 0xFF0D3B2B.toInt() else 0xFF141D19.toInt()
             } else {
                 if (sent) EMERALD else 0xFFF2EFE7.toInt()
@@ -104,13 +125,15 @@ object EmeraldThemeHelper {
             THEME_LIQUID_GLASS -> ColorUtils.setAlphaComponent(if (sent) EMERALD_BRIGHT else 0xFF6EE7B7.toInt(), (alpha * 0.8f).toInt().coerceIn(45, 220))
             THEME_FROSTED_GLASS -> ColorUtils.setAlphaComponent(0xFFFFFFFF.toInt(), (alpha * 0.35f).toInt().coerceIn(25, 130))
             THEME_AMOLED -> if (sent) 0xFF1F4D3C.toInt() else 0xFF1F2824.toInt()
-            else -> if (isSystemDark(context)) 0xFF1F2C26.toInt() else if (sent) EMERALD else 0xFFDCD8CC.toInt()
+            else -> if (dark) 0xFF1F2C26.toInt() else if (sent) EMERALD else 0xFFDCD8CC.toInt()
         }
-        return GradientDrawable().apply {
+        val drawable = GradientDrawable().apply {
             cornerRadius = 18f * d
             setColor(fill)
             setStroke((d * if (mode == THEME_LIQUID_GLASS) 1.2f else 1f).toInt().coerceAtLeast(1), stroke)
         }
+        drawable.constantState?.let { bubbleCache[key] = it }
+        return drawable
     }
 
     fun windowBg(context: Context): Int {

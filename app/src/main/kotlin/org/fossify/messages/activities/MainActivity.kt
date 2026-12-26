@@ -177,7 +177,7 @@ class MainActivity : SimpleActivity() {
             } else {
                 fadeOutSearch()
             }
-            searchTextChanged(text)
+            scheduleSearch(text)
         }
 
         binding.mainMenu.requireToolbar().setOnMenuItemClickListener { menuItem ->
@@ -565,6 +565,20 @@ class MainActivity : SimpleActivity() {
             .setIntent(intent)
             .setRank(0)
             .build()
+    }
+
+    private val searchHandler = android.os.Handler(android.os.Looper.getMainLooper())
+    private var searchRunnable: Runnable? = null
+
+    private fun scheduleSearch(text: String) {
+        searchRunnable?.let(searchHandler::removeCallbacks)
+        if (text.length < 2) {
+            searchTextChanged(text)
+            return
+        }
+        val runnable = Runnable { searchTextChanged(text) }
+        searchRunnable = runnable
+        searchHandler.postDelayed(runnable, 180L)
     }
 
     private fun searchTextChanged(text: String, forceUpdate: Boolean = false) {
