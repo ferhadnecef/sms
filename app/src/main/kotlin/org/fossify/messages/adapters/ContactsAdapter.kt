@@ -53,11 +53,19 @@ class ContactsAdapter(
     override fun getItemCount() = contacts.size
 
     fun updateContacts(newContacts: ArrayList<SimpleContact>) {
-        val oldHashCode = contacts.hashCode()
-        val newHashCode = newContacts.hashCode()
-        if (newHashCode != oldHashCode) {
+        if (newContacts != contacts) {
+            val oldContacts = contacts
+            val diff = androidx.recyclerview.widget.DiffUtil.calculateDiff(object : androidx.recyclerview.widget.DiffUtil.Callback() {
+                override fun getOldListSize() = oldContacts.size
+                override fun getNewListSize() = newContacts.size
+                override fun areItemsTheSame(oldPos: Int, newPos: Int) =
+                    oldContacts[oldPos].rawId == newContacts[newPos].rawId
+
+                override fun areContentsTheSame(oldPos: Int, newPos: Int) =
+                    oldContacts[oldPos] == newContacts[newPos]
+            })
             contacts = newContacts
-            notifyDataSetChanged()
+            diff.dispatchUpdatesTo(this)
         }
     }
 

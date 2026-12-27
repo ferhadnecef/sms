@@ -151,9 +151,10 @@ class RecycleBinConversationsActivity : SimpleActivity() {
         binding.noConversationsPlaceholder.text = getString(R.string.no_conversations_found)
     }
 
-    @SuppressLint("NotifyDataSetChanged")
     private fun notifyDatasetChanged() {
-        getOrCreateConversationsAdapter().notifyDataSetChanged()
+        getOrCreateConversationsAdapter().apply {
+            notifyItemRangeChanged(0, itemCount)
+        }
     }
 
     private fun handleConversationClick(any: Any) {

@@ -151,9 +151,10 @@ class ArchivedConversationsActivity : SimpleActivity() {
         binding.noConversationsPlaceholder.text = getString(R.string.no_archived_conversations)
     }
 
-    @SuppressLint("NotifyDataSetChanged")
     private fun notifyDatasetChanged() {
-        getOrCreateConversationsAdapter().notifyDataSetChanged()
+        getOrCreateConversationsAdapter().apply {
+            notifyItemRangeChanged(0, itemCount)
+        }
     }
 
     private fun handleConversationClick(any: Any) {

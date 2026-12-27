@@ -44,6 +44,7 @@ abstract class BaseConversationsAdapter(
     RecyclerViewFastScroller.OnPopupTextUpdate {
     private var fontSize = activity.getTextSize()
     private var drafts = HashMap<Long, String>()
+    private val contactsHelper = SimpleContactsHelper(activity)
 
     private var recyclerViewState: Parcelable? = null
 
@@ -200,12 +201,12 @@ abstract class BaseConversationsAdapter(
             setupBadgeCount(unreadCountBadge, isUnread, conversation.unreadCount)
             // at group conversations we use an icon as the placeholder, not any letter
             val placeholder = if (conversation.isGroupConversation) {
-                SimpleContactsHelper(activity).getColoredGroupIcon(conversation.title)
+                contactsHelper.getColoredGroupIcon(conversation.title)
             } else {
                 null
             }
 
-            SimpleContactsHelper(activity).loadContactImage(
+            contactsHelper.loadContactImage(
                 path = conversation.photoUri,
                 imageView = conversationImage,
                 placeholderName = conversation.title,
