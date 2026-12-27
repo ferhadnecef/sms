@@ -1,4 +1,4 @@
-# Сообщения (`com.ferhad.sms`)
+# Сообщения
 
 <img alt="Иконка Сообщения" src="app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" width="112" />
 
