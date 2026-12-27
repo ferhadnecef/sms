@@ -137,4 +137,6 @@
     <string name="separate_messages">أرسل منفصلاً</string>
     <string name="play">تشغيل</string>
     <string name="pause">إيقاف مؤقت</string>
+    <string name="copy_otp">نسخ الرمز: %s</string>
+    <string name="otp_copied">تم النسخ: %s</string>
 </resources>

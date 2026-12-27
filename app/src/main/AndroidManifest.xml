@@ -182,6 +182,11 @@
             android:exported="false" />
 
         <receiver
+            android:name=".receivers.CopyOtpReceiver"
+            android:enabled="true"
+            android:exported="false" />
+
+        <receiver
             android:name=".receivers.DirectReplyReceiver"
             android:enabled="true"
             android:exported="false" />

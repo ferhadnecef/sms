@@ -167,4 +167,6 @@
     <string name="mms_error_carrier_disabled">Невозможно отправить сообщение: оператор связи не поддерживает MMS</string>
     <string name="sms_error_fixed_dialing">Невозможно отправить сообщение: заблокировано списком фиксированного набора номеров</string>
     <string name="sms_error_short_code_not_allowed">Невозможно отправить сообщение: проверьте доступ к премиум-SMS</string>
+    <string name="copy_otp">Копировать %s</string>
+    <string name="otp_copied">Скопировано: %s</string>
 </resources>

@@ -4,4 +4,6 @@
     <string name="type_a_message">Mesaj yaz…</string>
     <string name="message_not_sent_short">Mesaj göndərilmədi</string>
     <string name="message_not_sent_touch_retry">Göndərilmədi. Yenidən yoxlamaq üçün toxunun.</string>
+    <string name="copy_otp">Kodu kopyala: %s</string>
+    <string name="otp_copied">Kopyalandı: %s</string>
 </resources>

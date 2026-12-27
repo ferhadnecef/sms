@@ -166,4 +166,6 @@
     <string name="mms_error_carrier_disabled">Mesaj gönderilmedi: operatör MMS\'e izin vermiyor</string>
     <string name="mms_sending_error_details">%1$s (M%2$d)</string>
     <string name="mms_sending_error_http_details">%1$s (M%2$d/%3$d)</string>
+    <string name="copy_otp">Kodu kopyala: %s</string>
+    <string name="otp_copied">Kopyalandı: %s</string>
 </resources>
