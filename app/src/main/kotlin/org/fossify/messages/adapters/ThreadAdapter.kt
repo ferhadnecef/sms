@@ -428,6 +428,7 @@ class ThreadAdapter(
             threadMessageBody.apply {
                 background = org.fossify.messages.helpers.EmeraldThemeHelper.bubbleDrawable(activity, sent = false)
                 val fg = org.fossify.messages.helpers.EmeraldThemeHelper.bubbleTextColor(activity, sent = false)
+                typeface = org.fossify.messages.helpers.EmeraldThemeHelper.getFontTypeface(activity)
                 setTextColor(fg)
                 setLinkTextColor(activity.getProperPrimaryColor())
             }
@@ -473,7 +474,7 @@ class ThreadAdapter(
                 setLinkTextColor(fgColor)
 
                 if (message.isScheduled) {
-                    typeface = Typeface.create(FontHelper.getTypeface(activity), Typeface.ITALIC)
+                    typeface = Typeface.create(org.fossify.messages.helpers.EmeraldThemeHelper.getFontTypeface(activity), Typeface.ITALIC)
                     val scheduledDrawable = AppCompatResources.getDrawable(activity, org.fossify.commons.R.drawable.ic_clock_vector)?.apply {
                         applyColorFilter(fgColor)
                         val size = lineHeight
@@ -482,7 +483,7 @@ class ThreadAdapter(
 
                     setCompoundDrawables(null, null, scheduledDrawable, null)
                 } else {
-                    typeface = FontHelper.getTypeface(activity)
+                    typeface = org.fossify.messages.helpers.EmeraldThemeHelper.getFontTypeface(activity)
                     setCompoundDrawables(null, null, null, null)
                 }
             }

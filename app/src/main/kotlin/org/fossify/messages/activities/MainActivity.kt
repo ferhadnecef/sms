@@ -81,6 +81,7 @@ class MainActivity : SimpleActivity() {
 
     private var storedTextColor = 0
     private var storedFontSize = 0
+    private var storedFontKey = ""
     private var storedThemeKey = ""
     private var lastSearchedText = ""
     private var bus: EventBus? = null
@@ -115,7 +116,9 @@ class MainActivity : SimpleActivity() {
                 updateTextColor(getProperTextColor())
             }
 
-            if (storedFontSize != config.fontSize) {
+            val fontKey = "${config.appFontType}:${config.customFontName}"
+            if (storedFontSize != config.fontSize || storedFontKey != fontKey) {
+                storedFontKey = fontKey
                 updateFontSize()
             }
             val themeKey = "${config.appThemeMode}:${config.glassOpacity}"
@@ -217,6 +220,7 @@ class MainActivity : SimpleActivity() {
     private fun storeStateVariables() {
         storedTextColor = getProperTextColor()
         storedFontSize = config.fontSize
+        storedFontKey = "${config.appFontType}:${config.customFontName}"
     }
 
     private fun applyFabColors() {
@@ -524,9 +528,10 @@ class MainActivity : SimpleActivity() {
             }.start()
     }
 
-    @SuppressLint("NotifyDataSetChanged")
     private fun notifyDatasetChanged() {
-        getOrCreateConversationsAdapter().notifyDataSetChanged()
+        getOrCreateConversationsAdapter().apply {
+            notifyItemRangeChanged(0, itemCount)
+        }
     }
 
     private fun handleConversationClick(any: Any) {

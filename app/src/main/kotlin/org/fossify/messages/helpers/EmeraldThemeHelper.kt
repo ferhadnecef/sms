@@ -22,6 +22,49 @@ object EmeraldThemeHelper {
     const val DELIVERY_ARROW_CHECK = 3
     const val DELIVERY_TEXT = 4
 
+    const val FONT_SYSTEM = 0
+    const val FONT_HELVETICA = 1
+    const val FONT_SERIF = 2
+    const val FONT_MONO = 3
+    const val FONT_CUSTOM = 4
+
+    @Volatile
+    private var cachedFontKey: String? = null
+    @Volatile
+    private var cachedTypeface: android.graphics.Typeface? = null
+
+    fun clearFontCache() {
+        cachedFontKey = null
+        cachedTypeface = null
+    }
+
+    fun getFontTypeface(context: Context): android.graphics.Typeface {
+        val type = context.config.appFontType
+        val customFile = java.io.File(context.filesDir, "custom_font.ttf")
+        val key = "$type:${if (type == FONT_CUSTOM && customFile.exists()) customFile.lastModified() else 0L}"
+        if (key == cachedFontKey && cachedTypeface != null) {
+            return cachedTypeface!!
+        }
+        val tf = when (type) {
+            FONT_HELVETICA -> runCatching {
+                android.graphics.Typeface.createFromAsset(context.assets, "fonts/sans.ttf")
+            }.getOrDefault(android.graphics.Typeface.SANS_SERIF)
+            FONT_SERIF -> runCatching {
+                android.graphics.Typeface.createFromAsset(context.assets, "fonts/serif.ttf")
+            }.getOrDefault(android.graphics.Typeface.SERIF)
+            FONT_MONO -> android.graphics.Typeface.MONOSPACE
+            FONT_CUSTOM -> if (customFile.exists()) {
+                runCatching { android.graphics.Typeface.createFromFile(customFile) }.getOrDefault(android.graphics.Typeface.DEFAULT)
+            } else {
+                android.graphics.Typeface.DEFAULT
+            }
+            else -> android.graphics.Typeface.DEFAULT
+        }
+        cachedFontKey = key
+        cachedTypeface = tf
+        return tf
+    }
+
     const val EMERALD = 0xFF10B981.toInt()
     const val EMERALD_BRIGHT = 0xFF34D399.toInt()
 

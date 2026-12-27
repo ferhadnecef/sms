@@ -4,6 +4,8 @@
 
 Минималистичное офлайн-приложение для SMS на Android (`arm64-v8a`), очищенное от MMS, трекеров, рекламы и доступа в интернет.
 
+> Форк [FossifyOrg/Messages](https://github.com/FossifyOrg/Messages) с переработанным оформлением Emerald & Glass и удалёнными зависимостями MMS/vCard.
+
 ## Основные возможности
 
 - **Только SMS и полная приватность**: удалены `mmslib`, `ez-vcard`, `freemarker`, а также разрешения `INTERNET` и `ACCESS_NETWORK_STATE`.

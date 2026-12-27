@@ -131,6 +131,14 @@ class Config(context: Context) : BaseConfig(context) {
         get() = prefs.getInt(DELIVERY_STYLE, EmeraldThemeHelper.DELIVERY_CHECKS)
         set(v) = prefs.edit().putInt(DELIVERY_STYLE, v).apply()
 
+    var appFontType: Int
+        get() = prefs.getInt(APP_FONT_TYPE, EmeraldThemeHelper.FONT_SYSTEM)
+        set(v) = prefs.edit().putInt(APP_FONT_TYPE, v).apply()
+
+    var customFontName: String
+        get() = prefs.getString(CUSTOM_FONT_NAME, "") ?: ""
+        set(v) = prefs.edit().putString(CUSTOM_FONT_NAME, v).apply()
+
     var lastRecycleBinCheck: Long
         get() = prefs.getLong(LAST_RECYCLE_BIN_CHECK, 0L)
         set(lastRecycleBinCheck) = prefs.edit().putLong(LAST_RECYCLE_BIN_CHECK, lastRecycleBinCheck)

@@ -169,4 +169,12 @@
     <string name="sms_error_short_code_not_allowed">Невозможно отправить сообщение: проверьте доступ к премиум-SMS</string>
     <string name="copy_otp">Копировать %s</string>
     <string name="otp_copied">Скопировано: %s</string>
+    <string name="font_family">Шрифт</string>
+    <string name="font_system">Системный</string>
+    <string name="font_helvetica">Helvetica (без засечек)</string>
+    <string name="font_serif">Serif (с засечками)</string>
+    <string name="font_mono">Моноширинный</string>
+    <string name="font_load_file">Загрузка из файла…</string>
+    <string name="font_loaded">Шрифт загружен: %s</string>
+    <string name="font_load_error">Не удалось загрузить файл шрифта</string>
 </resources>

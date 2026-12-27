@@ -82,6 +82,35 @@ class SettingsActivity : SimpleActivity() {
 
     private val binding by viewBinding(ActivitySettingsBinding::inflate)
 
+    private val pickFontFile = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri == null) return@registerForActivityResult
+        try {
+            val tmpFile = java.io.File(cacheDir, "tmp_custom_font.ttf")
+            contentResolver.openInputStream(uri)?.use { input ->
+                tmpFile.outputStream().use { output -> input.copyTo(output) }
+            } ?: throw IllegalStateException("Empty font stream")
+            // Validate font file before replacing active custom font
+            android.graphics.Typeface.createFromFile(tmpFile)
+            val destFile = java.io.File(filesDir, "custom_font.ttf")
+            tmpFile.copyTo(destFile, overwrite = true)
+            tmpFile.delete()
+            val name = queryFileName(uri) ?: "custom.ttf"
+            config.customFontName = name
+            config.appFontType = org.fossify.messages.helpers.EmeraldThemeHelper.FONT_CUSTOM
+            org.fossify.messages.helpers.EmeraldThemeHelper.clearFontCache()
+            binding.settingsFont.text = name
+            toast(getString(R.string.font_loaded, name))
+        } catch (_: Exception) {
+            toast(getString(R.string.font_load_error))
+        }
+    }
+
+    private fun queryFileName(uri: android.net.Uri): String? = runCatching {
+        contentResolver.query(uri, arrayOf(android.provider.OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c ->
+            if (c.moveToFirst()) c.getString(0) else null
+        }
+    }.getOrNull()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
@@ -103,6 +132,7 @@ class SettingsActivity : SimpleActivity() {
         setupManageBlockedKeywords()
         setupChangeDateTimeFormat()
         setupFontSize()
+        setupFontFamily()
         setupShowCharacterCounter()
         setupUseSimpleCharacters()
         setupSendOnEnter()
@@ -307,6 +337,37 @@ class SettingsActivity : SimpleActivity() {
             RadioGroupDialog(this@SettingsActivity, items, config.fontSize) {
                 config.fontSize = it as Int
                 settingsFontSize.text = getFontSizeText()
+            }
+        }
+    }
+
+    private fun setupFontFamily() = binding.apply {
+        fun fontLabel(): String = when (config.appFontType) {
+            org.fossify.messages.helpers.EmeraldThemeHelper.FONT_HELVETICA -> getString(R.string.font_helvetica)
+            org.fossify.messages.helpers.EmeraldThemeHelper.FONT_SERIF -> getString(R.string.font_serif)
+            org.fossify.messages.helpers.EmeraldThemeHelper.FONT_MONO -> getString(R.string.font_mono)
+            org.fossify.messages.helpers.EmeraldThemeHelper.FONT_CUSTOM ->
+                config.customFontName.ifEmpty { getString(R.string.font_load_file) }
+            else -> getString(R.string.font_system)
+        }
+        settingsFont.text = fontLabel()
+        settingsFontHolder.setOnClickListener {
+            val items = arrayListOf(
+                RadioItem(org.fossify.messages.helpers.EmeraldThemeHelper.FONT_SYSTEM, getString(R.string.font_system)),
+                RadioItem(org.fossify.messages.helpers.EmeraldThemeHelper.FONT_HELVETICA, getString(R.string.font_helvetica)),
+                RadioItem(org.fossify.messages.helpers.EmeraldThemeHelper.FONT_SERIF, getString(R.string.font_serif)),
+                RadioItem(org.fossify.messages.helpers.EmeraldThemeHelper.FONT_MONO, getString(R.string.font_mono)),
+                RadioItem(org.fossify.messages.helpers.EmeraldThemeHelper.FONT_CUSTOM, getString(R.string.font_load_file)),
+            )
+            RadioGroupDialog(this@SettingsActivity, items, config.appFontType) {
+                val chosen = it as Int
+                if (chosen == org.fossify.messages.helpers.EmeraldThemeHelper.FONT_CUSTOM) {
+                    pickFontFile.launch(arrayOf("font/ttf", "font/otf", "application/x-font-ttf", "application/x-font-opentype", "*/*"))
+                } else {
+                    config.appFontType = chosen
+                    org.fossify.messages.helpers.EmeraldThemeHelper.clearFontCache()
+                    settingsFont.text = fontLabel()
+                }
             }
         }
     }

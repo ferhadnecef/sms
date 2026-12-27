@@ -51,6 +51,8 @@ const val KEEP_CONVERSATIONS_ARCHIVED = "keep_conversations_archived"
 const val APP_THEME_MODE = "app_theme_mode"
 const val GLASS_OPACITY = "glass_opacity"
 const val DELIVERY_STYLE = "delivery_style"
+const val APP_FONT_TYPE = "app_font_type"
+const val CUSTOM_FONT_NAME = "custom_font_name"
 
 private const val PATH = "com.ferhad.sms.action."
 const val MARK_AS_READ = PATH + "mark_as_read"

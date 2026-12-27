@@ -64,10 +64,9 @@ abstract class BaseConversationsAdapter(
         })
     }
 
-    @SuppressLint("NotifyDataSetChanged")
     fun updateFontSize() {
         fontSize = activity.getTextSize()
-        notifyDataSetChanged()
+        notifyItemRangeChanged(0, itemCount)
     }
 
     fun updateConversations(
@@ -189,7 +188,7 @@ abstract class BaseConversationsAdapter(
                 conversationBodyShort.alpha = 0.7f
                 if (conversation.isScheduled) Typeface.ITALIC else Typeface.NORMAL
             }
-            val customTypeface = FontHelper.getTypeface(activity)
+            val customTypeface = org.fossify.messages.helpers.EmeraldThemeHelper.getFontTypeface(activity)
             conversationAddress.setTypeface(customTypeface, style)
             conversationBodyShort.setTypeface(customTypeface, style)
             conversationDate.setTypeface(customTypeface, style)

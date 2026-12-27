@@ -168,4 +168,12 @@
     <string name="mms_sending_error_http_details">%1$s (M%2$d/%3$d)</string>
     <string name="copy_otp">Kodu kopyala: %s</string>
     <string name="otp_copied">Kopyalandı: %s</string>
+    <string name="font_family">Yazı tipi</string>
+    <string name="font_system">Sistem</string>
+    <string name="font_helvetica">Helvetica (Sans)</string>
+    <string name="font_serif">Serif</string>
+    <string name="font_mono">Monospace</string>
+    <string name="font_load_file">Dosyadan yükle…</string>
+    <string name="font_loaded">Yazı tipi yüklendi: %s</string>
+    <string name="font_load_error">Yazı tipi dosyası yüklenemedi</string>
 </resources>

@@ -6,4 +6,12 @@
     <string name="message_not_sent_touch_retry">Göndərilmədi. Yenidən yoxlamaq üçün toxunun.</string>
     <string name="copy_otp">Kodu kopyala: %s</string>
     <string name="otp_copied">Kopyalandı: %s</string>
+    <string name="font_family">Şrift</string>
+    <string name="font_system">Sistem</string>
+    <string name="font_helvetica">Helvetica (Sans)</string>
+    <string name="font_serif">Serif</string>
+    <string name="font_mono">Monospace</string>
+    <string name="font_load_file">Fayldan yüklə…</string>
+    <string name="font_loaded">Şrift yükləndi: %s</string>
+    <string name="font_load_error">Şrift faylı yüklənmədi</string>
 </resources>

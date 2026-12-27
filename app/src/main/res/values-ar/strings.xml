@@ -139,4 +139,12 @@
     <string name="pause">إيقاف مؤقت</string>
     <string name="copy_otp">نسخ الرمز: %s</string>
     <string name="otp_copied">تم النسخ: %s</string>
+    <string name="font_family">الخط</string>
+    <string name="font_system">النظام</string>
+    <string name="font_helvetica">Helvetica (بدون تذييل)</string>
+    <string name="font_serif">Serif</string>
+    <string name="font_mono">أحادي المسافة</string>
+    <string name="font_load_file">التحميل من ملف…</string>
+    <string name="font_loaded">تم تحميل الخط: %s</string>
+    <string name="font_load_error">تعذر تحميل ملف الخط</string>
 </resources>
