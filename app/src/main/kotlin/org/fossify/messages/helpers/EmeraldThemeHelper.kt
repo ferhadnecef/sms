@@ -8,6 +8,7 @@ import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.RippleDrawable
 import androidx.core.graphics.ColorUtils
+import org.fossify.commons.extensions.getTextSize
 import org.fossify.messages.extensions.config
 
 object EmeraldThemeHelper {
@@ -21,6 +22,28 @@ object EmeraldThemeHelper {
     const val DELIVERY_CIRCLES = 2
     const val DELIVERY_ARROW_CHECK = 3
     const val DELIVERY_TEXT = 4
+
+    const val FONT_SIZE_SYSTEM = -1
+
+    fun getEffectiveTextSize(context: Context): Float {
+        if (context.config.fontSize != FONT_SIZE_SYSTEM) {
+            return context.getTextSize()
+        }
+        val ta = context.obtainStyledAttributes(
+            android.R.style.TextAppearance_DeviceDefault,
+            intArrayOf(android.R.attr.textSize)
+        )
+        val size = ta.getDimension(
+            0,
+            android.util.TypedValue.applyDimension(
+                android.util.TypedValue.COMPLEX_UNIT_SP,
+                16f,
+                context.resources.displayMetrics
+            )
+        )
+        ta.recycle()
+        return size
+    }
 
     const val FONT_SYSTEM = 0
     const val FONT_HELVETICA = 1

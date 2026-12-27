@@ -194,7 +194,7 @@
     <string name="font_helvetica">Helvetica (Sans)</string>
     <string name="font_serif">Serif</string>
     <string name="font_mono">Monospace</string>
-    <string name="font_load_file">Load from file…</string>
+    <string name="font_load_file">From file (TTF / OTF)</string>
     <string name="font_loaded">Font loaded: %s</string>
     <string name="font_load_error">Failed to load font file</string>
 </resources>

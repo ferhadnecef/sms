@@ -99,7 +99,7 @@ class ThreadAdapter(
     val isRecycleBin: Boolean,
     val deleteMessages: (messages: List<Message>, toRecycleBin: Boolean, fromRecycleBin: Boolean) -> Unit
 ) : MyRecyclerViewListAdapter<ThreadItem>(activity, recyclerView, ThreadItemDiffCallback(), itemClick) {
-    private var fontSize = activity.getTextSize()
+    private var fontSize = org.fossify.messages.helpers.EmeraldThemeHelper.getEffectiveTextSize(activity)
 
     @SuppressLint("MissingPermission")
     private val hasMultipleSIMCards = (activity.subscriptionManagerCompat().activeSubscriptionInfoList?.size ?: 0) > 1

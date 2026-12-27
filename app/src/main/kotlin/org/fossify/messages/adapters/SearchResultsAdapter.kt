@@ -18,7 +18,7 @@ class SearchResultsAdapter(
     activity: SimpleActivity, var searchResults: ArrayList<SearchResult>, recyclerView: MyRecyclerView, highlightText: String, itemClick: (Any) -> Unit
 ) : MyRecyclerViewAdapter(activity, recyclerView, itemClick) {
 
-    private var fontSize = activity.getTextSize()
+    private var fontSize = org.fossify.messages.helpers.EmeraldThemeHelper.getEffectiveTextSize(activity)
     private var textToHighlight = highlightText
 
     override fun getActionMenuId() = 0

@@ -17,7 +17,7 @@ import org.fossify.messages.activities.SimpleActivity
 class ContactsAdapter(
     activity: SimpleActivity, var contacts: ArrayList<SimpleContact>, recyclerView: MyRecyclerView, itemClick: (Any) -> Unit
 ) : MyRecyclerViewAdapter(activity, recyclerView, itemClick) {
-    private var fontSize = activity.getTextSize()
+    private var fontSize = org.fossify.messages.helpers.EmeraldThemeHelper.getEffectiveTextSize(activity)
 
     override fun getActionMenuId() = 0
 

@@ -174,7 +174,7 @@
     <string name="font_helvetica">Helvetica (без засечек)</string>
     <string name="font_serif">Serif (с засечками)</string>
     <string name="font_mono">Моноширинный</string>
-    <string name="font_load_file">Загрузка из файла…</string>
+    <string name="font_load_file">Из файла (TTF / OTF)</string>
     <string name="font_loaded">Шрифт загружен: %s</string>
     <string name="font_load_error">Не удалось загрузить файл шрифта</string>
 </resources>

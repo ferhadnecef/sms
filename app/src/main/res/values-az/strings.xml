@@ -11,7 +11,7 @@
     <string name="font_helvetica">Helvetica (Sans)</string>
     <string name="font_serif">Serif</string>
     <string name="font_mono">Monospace</string>
-    <string name="font_load_file">Fayldan yüklə…</string>
+    <string name="font_load_file">Fayldan (TTF / OTF)</string>
     <string name="font_loaded">Şrift yükləndi: %s</string>
     <string name="font_load_error">Şrift faylı yüklənmədi</string>
 </resources>

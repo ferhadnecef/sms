@@ -873,9 +873,11 @@ class ThreadActivity : SimpleActivity() {
             threadMessagesFastscroller.updateColors(properPrimaryColor)
 
             threadCharacterCounter.beVisibleIf(config.showCharacterCounter)
-            threadCharacterCounter.setTextSize(TypedValue.COMPLEX_UNIT_PX, getTextSize())
+            val effectiveSize = org.fossify.messages.helpers.EmeraldThemeHelper.getEffectiveTextSize(this@ThreadActivity)
+            threadCharacterCounter.setTextSize(TypedValue.COMPLEX_UNIT_PX, effectiveSize)
 
-            threadTypeMessage.setTextSize(TypedValue.COMPLEX_UNIT_PX, getTextSize())
+            threadTypeMessage.typeface = org.fossify.messages.helpers.EmeraldThemeHelper.getFontTypeface(this@ThreadActivity)
+            threadTypeMessage.setTextSize(TypedValue.COMPLEX_UNIT_PX, effectiveSize)
             threadSendMessage.setOnClickListener {
                 sendMessage()
             }

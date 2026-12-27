@@ -173,7 +173,7 @@
     <string name="font_helvetica">Helvetica (Sans)</string>
     <string name="font_serif">Serif</string>
     <string name="font_mono">Monospace</string>
-    <string name="font_load_file">Dosyadan yükle…</string>
+    <string name="font_load_file">Dosyadan (TTF / OTF)</string>
     <string name="font_loaded">Yazı tipi yüklendi: %s</string>
     <string name="font_load_error">Yazı tipi dosyası yüklenemedi</string>
 </resources>

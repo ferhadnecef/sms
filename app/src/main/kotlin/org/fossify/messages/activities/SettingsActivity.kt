@@ -322,9 +322,16 @@ class SettingsActivity : SimpleActivity() {
     }
 
     private fun setupFontSize() = binding.apply {
-        settingsFontSize.text = getFontSizeText()
+        fun fontSizeLabel(): String =
+            if (config.fontSize == org.fossify.messages.helpers.EmeraldThemeHelper.FONT_SIZE_SYSTEM) {
+                getString(R.string.font_system)
+            } else {
+                getFontSizeText()
+            }
+        settingsFontSize.text = fontSizeLabel()
         settingsFontSizeHolder.setOnClickListener {
             val items = arrayListOf(
+                RadioItem(org.fossify.messages.helpers.EmeraldThemeHelper.FONT_SIZE_SYSTEM, getString(R.string.font_system)),
                 RadioItem(FONT_SIZE_SMALL, getString(org.fossify.commons.R.string.small)),
                 RadioItem(FONT_SIZE_MEDIUM, getString(org.fossify.commons.R.string.medium)),
                 RadioItem(FONT_SIZE_LARGE, getString(org.fossify.commons.R.string.large)),
@@ -336,7 +343,7 @@ class SettingsActivity : SimpleActivity() {
 
             RadioGroupDialog(this@SettingsActivity, items, config.fontSize) {
                 config.fontSize = it as Int
-                settingsFontSize.text = getFontSizeText()
+                settingsFontSize.text = fontSizeLabel()
             }
         }
     }

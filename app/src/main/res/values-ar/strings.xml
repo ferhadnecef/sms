@@ -144,7 +144,7 @@
     <string name="font_helvetica">Helvetica (بدون تذييل)</string>
     <string name="font_serif">Serif</string>
     <string name="font_mono">أحادي المسافة</string>
-    <string name="font_load_file">التحميل من ملف…</string>
+    <string name="font_load_file">من ملف (TTF / OTF)</string>
     <string name="font_loaded">تم تحميل الخط: %s</string>
     <string name="font_load_error">تعذر تحميل ملف الخط</string>
 </resources>

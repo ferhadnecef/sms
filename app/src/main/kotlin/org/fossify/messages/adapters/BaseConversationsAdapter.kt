@@ -42,7 +42,7 @@ abstract class BaseConversationsAdapter(
     onRefresh = onRefresh
 ),
     RecyclerViewFastScroller.OnPopupTextUpdate {
-    private var fontSize = activity.getTextSize()
+    private var fontSize = org.fossify.messages.helpers.EmeraldThemeHelper.getEffectiveTextSize(activity)
     private var drafts = HashMap<Long, String>()
     private val contactsHelper = SimpleContactsHelper(activity)
 
@@ -66,7 +66,7 @@ abstract class BaseConversationsAdapter(
     }
 
     fun updateFontSize() {
-        fontSize = activity.getTextSize()
+        fontSize = org.fossify.messages.helpers.EmeraldThemeHelper.getEffectiveTextSize(activity)
         notifyItemRangeChanged(0, itemCount)
     }
 
