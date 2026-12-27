@@ -88,6 +88,29 @@ object EmeraldThemeHelper {
         return tf
     }
 
+    fun applyFontAndSize(context: Context, root: android.view.View) {
+        val tf = getFontTypeface(context)
+        val basePx = getEffectiveTextSize(context)
+        val mediumPx = context.resources.getDimension(org.fossify.commons.R.dimen.normal_text_size)
+        val scale = if (mediumPx > 0f) basePx / mediumPx else 1f
+        applyFontAndSizeRec(root, tf, scale)
+    }
+
+    private fun applyFontAndSizeRec(view: android.view.View, tf: android.graphics.Typeface, scale: Float) {
+        if (view is android.widget.TextView) {
+            val origPx = (view.getTag(org.fossify.messages.R.id.settings_font_label) as? Float)
+                ?: view.textSize.also { view.setTag(org.fossify.messages.R.id.settings_font_label, it) }
+            val style = view.typeface?.style ?: android.graphics.Typeface.NORMAL
+            view.setTypeface(tf, style)
+            view.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, origPx * scale)
+        }
+        if (view is android.view.ViewGroup) {
+            for (i in 0 until view.childCount) {
+                applyFontAndSizeRec(view.getChildAt(i), tf, scale)
+            }
+        }
+    }
+
     const val EMERALD = 0xFF10B981.toInt()
     const val EMERALD_BRIGHT = 0xFF34D399.toInt()
 

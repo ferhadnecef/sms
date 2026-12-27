@@ -176,4 +176,6 @@
     <string name="font_load_file">Dosyadan (TTF / OTF)</string>
     <string name="font_loaded">Yazı tipi yüklendi: %s</string>
     <string name="font_load_error">Yazı tipi dosyası yüklenemedi</string>
+    <string name="copy_short">Kopyala</string>
+    <string name="send_short">Gönder</string>
 </resources>

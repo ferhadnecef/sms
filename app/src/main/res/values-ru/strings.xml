@@ -177,4 +177,9 @@
     <string name="font_load_file">Из файла (TTF / OTF)</string>
     <string name="font_loaded">Шрифт загружен: %s</string>
     <string name="font_load_error">Не удалось загрузить файл шрифта</string>
+    <string name="copy_short">Копировать</string>
+    <string name="send_short">Отправить</string>
+    <string name="sms_sending_error_details">%1$s (S%2$d)</string>
+    <string name="sms_sending_error_radio_details">%1$s (S%2$d/%3$d)</string>
+    <string name="sms_preparation_error_details">%1$s (A%2$d)</string>
 </resources>

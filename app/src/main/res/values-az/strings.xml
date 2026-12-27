@@ -14,4 +14,6 @@
     <string name="font_load_file">Fayldan (TTF / OTF)</string>
     <string name="font_loaded">Şrift yükləndi: %s</string>
     <string name="font_load_error">Şrift faylı yüklənmədi</string>
+    <string name="copy_short">Kopyala</string>
+    <string name="send_short">Göndər</string>
 </resources>

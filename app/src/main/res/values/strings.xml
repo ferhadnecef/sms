@@ -197,4 +197,6 @@
     <string name="font_load_file">From file (TTF / OTF)</string>
     <string name="font_loaded">Font loaded: %s</string>
     <string name="font_load_error">Failed to load font file</string>
+    <string name="copy_short">Copy</string>
+    <string name="send_short">Send</string>
 </resources>

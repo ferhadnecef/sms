@@ -7,13 +7,13 @@
         android:id="@+id/cab_copy_to_clipboard"
         android:icon="@drawable/ic_copy_vector"
         android:showAsAction="always"
-        android:title="@string/copy_to_clipboard"
+        android:title="@string/copy_short"
         app:showAsAction="always" />
     <item
         android:id="@+id/cab_share"
         android:icon="@drawable/ic_share_vector"
         android:showAsAction="always"
-        android:title="@string/share"
+        android:title="@string/send_short"
         app:showAsAction="always" />
     <item
         android:id="@+id/cab_select_text"

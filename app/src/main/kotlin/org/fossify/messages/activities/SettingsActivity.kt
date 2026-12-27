@@ -99,6 +99,7 @@ class SettingsActivity : SimpleActivity() {
             config.appFontType = org.fossify.messages.helpers.EmeraldThemeHelper.FONT_CUSTOM
             org.fossify.messages.helpers.EmeraldThemeHelper.clearFontCache()
             binding.settingsFont.text = name
+            org.fossify.messages.helpers.EmeraldThemeHelper.applyFontAndSize(this, binding.root)
             toast(getString(R.string.font_loaded, name))
         } catch (_: Exception) {
             toast(getString(R.string.font_load_error))
@@ -148,6 +149,7 @@ class SettingsActivity : SimpleActivity() {
         setupMessagesExport()
         setupMessagesImport()
         updateTextColors(binding.settingsNestedScrollview)
+        org.fossify.messages.helpers.EmeraldThemeHelper.applyFontAndSize(this, binding.root)
 
         if (
             blockedNumbersAtPause != -1 && blockedNumbersAtPause != getBlockedNumbers().hashCode()
@@ -344,6 +346,7 @@ class SettingsActivity : SimpleActivity() {
             RadioGroupDialog(this@SettingsActivity, items, config.fontSize) {
                 config.fontSize = it as Int
                 settingsFontSize.text = fontSizeLabel()
+                org.fossify.messages.helpers.EmeraldThemeHelper.applyFontAndSize(this@SettingsActivity, binding.root)
             }
         }
     }
@@ -374,6 +377,7 @@ class SettingsActivity : SimpleActivity() {
                     config.appFontType = chosen
                     org.fossify.messages.helpers.EmeraldThemeHelper.clearFontCache()
                     settingsFont.text = fontLabel()
+                    org.fossify.messages.helpers.EmeraldThemeHelper.applyFontAndSize(this@SettingsActivity, binding.root)
                 }
             }
         }

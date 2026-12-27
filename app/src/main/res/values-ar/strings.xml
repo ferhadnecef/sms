@@ -147,4 +147,6 @@
     <string name="font_load_file">من ملف (TTF / OTF)</string>
     <string name="font_loaded">تم تحميل الخط: %s</string>
     <string name="font_load_error">تعذر تحميل ملف الخط</string>
+    <string name="copy_short">نسخ</string>
+    <string name="send_short">إرسال</string>
 </resources>
