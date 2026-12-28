@@ -1,5 +1,10 @@
 package org.fossify.messages.dialogs
 
+import android.view.Gravity
+import android.view.View
+import android.widget.Button
+import android.widget.LinearLayout
+import androidx.appcompat.app.AlertDialog
 import org.fossify.commons.activities.BaseSimpleActivity
 import org.fossify.commons.extensions.copyToClipboard
 import org.fossify.commons.extensions.getAlertDialogBuilder
@@ -41,7 +46,30 @@ class SelectTextDialog(val activity: BaseSimpleActivity, val text: String) {
                 activity.shareTextIntent(selectedOrAll())
             }
             .apply {
-                activity.setupDialogStuff(binding.root, this)
+                activity.setupDialogStuff(binding.root, this) { dialog ->
+                    val btnNeutral = dialog.getButton(AlertDialog.BUTTON_NEUTRAL)
+                    val btnNegative = dialog.getButton(AlertDialog.BUTTON_NEGATIVE)
+                    val btnPositive = dialog.getButton(AlertDialog.BUTTON_POSITIVE)
+                    val bar = btnPositive?.parent as? LinearLayout
+                    if (bar != null) {
+                        for (i in 0 until bar.childCount) {
+                            val child = bar.getChildAt(i)
+                            if (child !is Button) {
+                                child.visibility = View.GONE
+                            }
+                        }
+                        listOfNotNull(btnNeutral, btnNegative, btnPositive).forEach { btn ->
+                            val lp = (btn.layoutParams as? LinearLayout.LayoutParams)
+                                ?: LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT)
+                            lp.width = 0
+                            lp.weight = 1f
+                            btn.layoutParams = lp
+                            btn.gravity = Gravity.CENTER
+                            btn.isSingleLine = true
+                            btn.setPadding(4, btn.paddingTop, 4, btn.paddingBottom)
+                        }
+                    }
+                }
             }
     }
 }
