@@ -117,6 +117,65 @@ class SettingsActivity : SimpleActivity() {
         setContentView(binding.root)
 
         setupEdgeToEdge(padBottomImeAndSystem = listOf(binding.settingsNestedScrollview))
+        styleSettingsCapsules()
+    }
+
+    private fun dp(value: Int): Int =
+        (value * resources.displayMetrics.density).toInt()
+
+    private fun styleSettingsCapsules() {
+        val holder = binding.settingsHolder
+        val hMargin = dp(12)
+        val bMargin = dp(8)
+        val hPad = dp(18)
+        val vPad = dp(10)
+        val minH = dp(72)
+        val secHPad = dp(20)
+        val secTopPad = dp(14)
+        val secBotPad = dp(6)
+        holder.setPadding(0, dp(4), 0, dp(16))
+
+        for (i in 0 until holder.childCount) {
+            val child = holder.getChildAt(i)
+            when (child) {
+                is android.widget.TextView -> {
+                    child.setPadding(secHPad, secTopPad, secHPad, secBotPad)
+                }
+                is android.view.ViewGroup -> {
+                    val lp = child.layoutParams as? android.view.ViewGroup.MarginLayoutParams
+                    if (lp != null) {
+                        lp.marginStart = hMargin
+                        lp.marginEnd = hMargin
+                        lp.topMargin = 0
+                        lp.bottomMargin = bMargin
+                        child.layoutParams = lp
+                    }
+                    child.setPadding(hPad, vPad, hPad, vPad)
+                    if (child.id != R.id.settings_glass_opacity_holder) {
+                        child.minimumHeight = minH
+                        if (child is android.widget.RelativeLayout) {
+                            child.gravity = android.view.Gravity.CENTER_VERTICAL
+                        } else if (child is androidx.constraintlayout.widget.ConstraintLayout) {
+                            child.minHeight = minH
+                        }
+                    }
+                }
+                else -> {
+                    child.beGone()
+                }
+            }
+        }
+        updateCapsuleBackgrounds()
+    }
+
+    private fun updateCapsuleBackgrounds() {
+        val holder = binding.settingsHolder
+        for (i in 0 until holder.childCount) {
+            val child = holder.getChildAt(i)
+            if (child is android.view.ViewGroup) {
+                child.background = org.fossify.messages.helpers.EmeraldThemeHelper.cardDrawable(this, 22f)
+            }
+        }
     }
 
     override fun onResume() {
@@ -149,6 +208,7 @@ class SettingsActivity : SimpleActivity() {
         setupMessagesExport()
         setupMessagesImport()
         updateTextColors(binding.settingsNestedScrollview)
+        updateCapsuleBackgrounds()
         org.fossify.messages.helpers.EmeraldThemeHelper.applyFontAndSize(this, binding.root)
 
         if (
@@ -225,6 +285,7 @@ class SettingsActivity : SimpleActivity() {
         fun updatePreview() {
             settingsGlassOpacityValue.text = "${config.glassOpacity}%"
             settingsGlassPreview.background = org.fossify.messages.helpers.EmeraldThemeHelper.cardDrawable(this@SettingsActivity, 16f)
+            updateCapsuleBackgrounds()
         }
         settingsGlassOpacitySeek.progress = (config.glassOpacity - 10).coerceIn(0, 85)
         updatePreview()

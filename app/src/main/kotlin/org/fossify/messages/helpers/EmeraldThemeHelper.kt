@@ -25,9 +25,19 @@ object EmeraldThemeHelper {
 
     const val FONT_SIZE_SYSTEM = -1
 
+    @Volatile
+    private var cachedSystemSizeKey: String? = null
+    @Volatile
+    private var cachedSystemSizePx: Float = 0f
+
     fun getEffectiveTextSize(context: Context): Float {
         if (context.config.fontSize != FONT_SIZE_SYSTEM) {
             return context.getTextSize()
+        }
+        val metrics = context.resources.displayMetrics
+        val key = "${metrics.density}:${context.resources.configuration.fontScale}"
+        if (key == cachedSystemSizeKey && cachedSystemSizePx > 0f) {
+            return cachedSystemSizePx
         }
         val ta = context.obtainStyledAttributes(
             android.R.style.TextAppearance_DeviceDefault,
@@ -38,10 +48,12 @@ object EmeraldThemeHelper {
             android.util.TypedValue.applyDimension(
                 android.util.TypedValue.COMPLEX_UNIT_SP,
                 16f,
-                context.resources.displayMetrics
+                metrics
             )
         )
         ta.recycle()
+        cachedSystemSizeKey = key
+        cachedSystemSizePx = size
         return size
     }
 
@@ -52,20 +64,18 @@ object EmeraldThemeHelper {
     const val FONT_CUSTOM = 4
 
     @Volatile
-    private var cachedFontKey: String? = null
+    private var cachedFontType: Int = -1
     @Volatile
     private var cachedTypeface: android.graphics.Typeface? = null
 
     fun clearFontCache() {
-        cachedFontKey = null
+        cachedFontType = -1
         cachedTypeface = null
     }
 
     fun getFontTypeface(context: Context): android.graphics.Typeface {
         val type = context.config.appFontType
-        val customFile = java.io.File(context.filesDir, "custom_font.ttf")
-        val key = "$type:${if (type == FONT_CUSTOM && customFile.exists()) customFile.lastModified() else 0L}"
-        if (key == cachedFontKey && cachedTypeface != null) {
+        if (type == cachedFontType && cachedTypeface != null) {
             return cachedTypeface!!
         }
         val tf = when (type) {
@@ -76,14 +86,17 @@ object EmeraldThemeHelper {
                 android.graphics.Typeface.createFromAsset(context.assets, "fonts/serif.ttf")
             }.getOrDefault(android.graphics.Typeface.SERIF)
             FONT_MONO -> android.graphics.Typeface.MONOSPACE
-            FONT_CUSTOM -> if (customFile.exists()) {
-                runCatching { android.graphics.Typeface.createFromFile(customFile) }.getOrDefault(android.graphics.Typeface.DEFAULT)
-            } else {
-                android.graphics.Typeface.DEFAULT
+            FONT_CUSTOM -> {
+                val customFile = java.io.File(context.filesDir, "custom_font.ttf")
+                if (customFile.exists()) {
+                    runCatching { android.graphics.Typeface.createFromFile(customFile) }.getOrDefault(android.graphics.Typeface.DEFAULT)
+                } else {
+                    android.graphics.Typeface.DEFAULT
+                }
             }
             else -> android.graphics.Typeface.DEFAULT
         }
-        cachedFontKey = key
+        cachedFontType = type
         cachedTypeface = tf
         return tf
     }
