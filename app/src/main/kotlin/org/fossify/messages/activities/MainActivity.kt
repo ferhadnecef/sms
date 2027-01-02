@@ -189,21 +189,76 @@ class MainActivity : SimpleActivity() {
 
         binding.mainMenu.requireToolbar().setOnMenuItemClickListener { menuItem ->
             when (menuItem.itemId) {
-                R.id.show_recycle_bin -> launchRecycleBin()
-                R.id.show_archived -> launchArchivedConversations()
-                R.id.settings -> launchSettings()
-                R.id.about -> launchAbout()
+                R.id.more_menu -> showCapsuleOverflowMenu()
                 else -> return@setOnMenuItemClickListener false
             }
             return@setOnMenuItemClickListener true
         }
     }
 
-    private fun refreshMenuItems() {
-        binding.mainMenu.requireToolbar().menu.apply {
-            findItem(R.id.show_recycle_bin).isVisible = config.useRecycleBin
-            findItem(R.id.show_archived).isVisible = config.isArchiveAvailable
+    private fun showCapsuleOverflowMenu() {
+        val toolbar = binding.mainMenu.requireToolbar()
+        val d = resources.displayMetrics.density
+        val pad = (10 * d).toInt()
+        val gap = (6 * d).toInt()
+        val rowPadH = (14 * d).toInt()
+        val rowPadV = (12 * d).toInt()
+
+        val container = android.widget.LinearLayout(this).apply {
+            orientation = android.widget.LinearLayout.VERTICAL
+            setPadding(pad, pad, pad, pad)
+            background = org.fossify.messages.helpers.EmeraldThemeHelper.cardDrawable(this@MainActivity, 20f)
+            elevation = 12 * d
         }
+
+        val items = mutableListOf<Pair<Int, () -> Unit>>()
+        if (config.useRecycleBin) {
+            items.add(org.fossify.commons.R.string.show_the_recycle_bin to { launchRecycleBin() })
+        }
+        if (config.isArchiveAvailable) {
+            items.add(R.string.show_archived_conversations to { launchArchivedConversations() })
+        }
+        items.add(org.fossify.commons.R.string.settings to { launchSettings() })
+        items.add(org.fossify.commons.R.string.about to { launchAbout() })
+
+        val popup = android.widget.PopupWindow(
+            container,
+            (230 * d).toInt(),
+            android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
+            true
+        ).apply {
+            setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT))
+            isOutsideTouchable = true
+            elevation = 12 * d
+        }
+
+        val textColor = getProperTextColor()
+        items.forEachIndexed { index, (titleRes, action) ->
+            val row = android.widget.TextView(this).apply {
+                text = getString(titleRes)
+                setTextColor(textColor)
+                textSize = 15f
+                setPadding(rowPadH, rowPadV, rowPadH, rowPadV)
+                background = org.fossify.messages.helpers.EmeraldThemeHelper.cardDrawable(this@MainActivity, 14f)
+                setOnClickListener {
+                    popup.dismiss()
+                    action()
+                }
+            }
+            val lp = android.widget.LinearLayout.LayoutParams(
+                android.view.ViewGroup.LayoutParams.MATCH_PARENT,
+                android.view.ViewGroup.LayoutParams.WRAP_CONTENT
+            )
+            if (index > 0) lp.topMargin = gap
+            container.addView(row, lp)
+        }
+
+        org.fossify.messages.helpers.EmeraldThemeHelper.applyFontAndSize(this, container)
+        popup.showAsDropDown(toolbar, toolbar.width - (242 * d).toInt(), (4 * d).toInt())
+    }
+
+    private fun refreshMenuItems() {
+        // Items visibility is evaluated dynamically in showCapsuleOverflowMenu()
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, resultData: Intent?) {
